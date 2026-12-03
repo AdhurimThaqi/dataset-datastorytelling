@@ -19,8 +19,9 @@ you experience yourself:
    and see how US adults answered.
 4. **At the end** you get your score, badges, what you learned, and a link to **challenge a friend** on the same pictures.
 
-For the presentation there is also a **live room**: the audience scans a QR code, everyone plays the same round on their
-own phone, and the scores appear on a **live leaderboard** on the projector.
+For the presentation there is also a **live room**: the audience scans a QR code and everyone plays the same round on their
+own phone. The projector shows who joined, a funny status line for what each player is doing ("Lena is squinting at a mountain"),
+the **live leaderboard**, and at the end **"This room vs. America"**: the room's own answers next to the survey's.
 
 The point: being fooled by AI isn't a personal weakness. Most Americans already see it around them, and the game lets you
 feel that first and then shows you the number.
@@ -114,6 +115,15 @@ room are your player name and score sent to the room screen (the start screen sa
 ## The live room: "scan the QR code and let's play together"
 - **Projector:** `live.html?room=hslu` shows a big QR code, the **live top 10** (best round per name, updates every 3 s) and the
   number of players. **F** = fullscreen. Any room code works (`?room=it-final`); type a new one in the Room field.
+- **Who joined, and what they're doing:** like a Kahoot lobby, each name pops in when the player taps Start. Under the
+  leaderboard, **Now playing** shows one chip per player with a short line for their level and a small moving icon:
+  *"is squinting at a mountain"*, *"is reading a travel brochure"*, *"is counting 100 dots"*, *"is fact-checking"*,
+  *"is having a deep moment"* (a few versions each, so it doesn't repeat; "is cooking" is in there too). When someone
+  finishes, their chip turns into a leaderboard row. A new leader gets a short trophy pop and *"Tom takes the lead!"* at the top.
+- **This room vs. America:** **Results** (or **R**) opens the finale: the winner, then four cards. How many fakes the room spotted
+  (next to the 57 in 100 Americans who see people struggle), the room's average guess vs. the real 57, how many in the room are
+  concerned vs. 69 in 100 US adults, and how many think people like them can shape AI vs. 27 (US 18–34) and 17 (all US adults).
+  It says how many players the room had and that a room is not a representative survey. The US numbers come from the same CSV as the game.
 - **Phones:** the QR code opens `v8.html?room=hslu`. The round comes from the room code, so **everyone plays the same pictures,
   texts and claims**. At the end each phone shows *"You're #3 of 18 in the room"* (with *Try again* if the connection fails;
   the score stays on the phone).
@@ -123,10 +133,12 @@ room are your player name and score sent to the room screen (the start screen sa
 - **QR codes for slides:** `exercises/W47_sprint3/qr/slide-hslu.png`, or just the code `qr/qr-hslu.png` / `.svg`;
   for another room run `python make_qr.py <room>`.
 
-How it works: a small Supabase project (`real-or-ai-live`, region Zurich) with one table, `room_scores`. It holds only the room code,
-player name, score and "x of 8 spotted". The page uses the public publishable key (`room.json`). Row-level security allows
-**adding and reading only**, and the database rejects impossible values (score 0–5000, names up to 18 characters).
-Deleting is only possible through the database function `clear_room(room, pin)`, which checks the host PIN (only its SHA-256
+How it works: a small Supabase project (`real-or-ai-live`, region Zurich) with two tables. `room_scores` holds the room code,
+player name, score, "x of 8 spotted", and for the room results the player's guess (0–100) and their two survey answers (as codes).
+`room_progress` holds one tiny row when a player joins and when each level starts (room, a random player id, name, level). The page uses the public publishable key (`room.json`). Row-level security allows
+**adding and reading only** on both tables, and the database rejects impossible values (score 0–5000, guess 0–100, names up to 18 characters).
+If the progress notes fail, the game just goes on.
+Deleting is only possible through the database function `clear_room(room, pin)` (it empties both tables for that room), which checks the host PIN (only its SHA-256
 hash is stored, in a schema the public API can't reach) and waits 1 second after a wrong PIN. The GitHub repo does **not** need
 to be connected to Supabase.
 
@@ -141,6 +153,7 @@ Everything is in **`Final-presentation/`**, built on my own slide template (`Adh
 - **`Real-or-AI_final-presentation.pptx`**: the same 13 slides with speaker notes, fade transitions and build-in animations
   (they run by themselves, no extra clicks). The fonts are embedded.
 - **`Real-or-AI_final-presentation.pdf`**: backup without animations.
+- **`rationale.pdf`** (and `rationale.html`): the short rationale, 2 A4 pages: [open it](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/rationale.pdf).
 - Rebuild the PowerPoint and PDF with `python Final-presentation/build_deck.py path/to/template.pptx` (needs PowerPoint for the PDF).
 
 ### The plan: present first, then play together
@@ -161,22 +174,22 @@ are still fresh ("you know the 57 now, let's see if you remember it").
 | 9 | Honesty | 0:30 | No hand-typed numbers: 149 checks, 0 mismatches; "too close to call". |
 | 10 | Conclusion | 0:20 | Being fooled isn't a weakness; feel it first, then see the number. |
 | 11 | References | 0:10 | Sources (just show it). |
-| 12 | **Your turn: Scan and play** | ~4:00 | Switch to the live room, everyone scans and plays; take questions while the scores come in. |
-| 13 | Thank you · questions | rest | Show the top 10, congratulate the winner, then discussion. |
+| 12 | **Your turn: Scan and play** | ~4:00 | Switch to the live room, everyone scans and plays; names pop in, status lines run; take questions while the scores come in. Press **R** for "This room vs. America". |
+| 13 | Thank you · questions | rest | Congratulate the winner, then discussion. |
 
 About 6 minutes of talk, then about 4 minutes of playing, then questions.
 
 **Before the day**
 - [ ] Play one round in the room (`v8.html?room=hslu`) around **10.12** and again on **16.12**, so Supabase stays awake.
 - [ ] Rehearse once with the projector page and a phone; check the QR code scans from the back of the room.
-- [ ] Write the short rationale (max. 2 pages).
+- [x] Write the short rationale (max. 2 pages): [`Final-presentation/rationale.pdf`](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/rationale.pdf)
 
 **On the day**
 1. Open `slides.html` (or the PowerPoint) and, in a second tab, `live.html?room=hslu`.
 2. In the live tab press **Clear room** and enter the host PIN, so the board is empty. Check the dot says *Live*.
 3. Give the talk (slides 1–11).
-4. Slide 12: switch to the live tab, press **F**. Give about four minutes; answer questions while people play.
-5. Show the top 10, congratulate the winner, go to slide 13 for questions.
+4. Slide 12: switch to the live tab, press **F**. Names pop in as people join; give about four minutes and answer questions while they play.
+5. When most have finished, press **R**: "This room vs. America". Congratulate the winner, then go to slide 13 for questions.
 
 **If something goes wrong**
 - **Wi-Fi or QR code fails:** read out the short link from the projector page, or play one round yourself on your phone with
@@ -187,7 +200,8 @@ About 6 minutes of talk, then about 4 minutes of playing, then questions.
 
 ## Where we are
 *Last updated 03.12.2026: final feedback was positive. The one requested change (make "Challenge a friend" easy to find) is done
-and tested on a phone. Slides are ready; the talk now ends with the live game. Still open: the short rationale.*
+and tested on a phone. The live room now has a lobby, status lines and "This room vs. America". Slides and the rationale are ready;
+the talk ends with the live game. Still open: rehearse.*
 
 | Week | Milestone | Status |
 |---|---|---|
@@ -198,8 +212,8 @@ and tested on a phone. Slides are ready; the talk now ends with the live game. S
 | W46 · 12.11 | Mentoring 2 (Alain) → v7: the full game (game layout, 7 levels, harder AI pictures, the data as games, leaderboard and challenge link) | ✅ [v7](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v7.html) |
 | W47 · 19.11 | Coaching → v8: 5 levels instead of 7 ("more or fewer" removed, one picture level that gets harder), tap/click on the answer buttons, challenge link with a head-to-head and reply | ✅ [v8](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html) |
 | W48 · 26.11 | Phone test (every screen fits), fewer helper texts, one icon family, live audience room with QR code | ✅ [live room](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/live.html?room=hslu) |
-| W49 · 03.12 | Final feedback (positive): "Challenge a friend" moved under the score with its own colour, also shown in rooms; end screen starts with the score; "Tap to skip" hint; clear buttons for both leaderboards | ✅ |
-| W51 · 17.12 | Interactive prototype + short rationale (max. 2 pages), presented to Interactive Things | 🟡 slides ready: [`Final-presentation/`](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/slides.html); rationale still to write |
+| W49 · 03.12 | Final feedback (positive): "Challenge a friend" moved under the score with its own colour, also shown in rooms; end screen starts with the score; "Tap to skip" hint; clear buttons for both leaderboards; live room with lobby, status lines and "This room vs. America"; rationale written | ✅ [rationale](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/rationale.pdf) |
+| W51 · 17.12 | Interactive prototype + short rationale (max. 2 pages), presented to Interactive Things | 🟡 ready: [slides](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/slides.html) · [rationale](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/rationale.pdf); rehearse |
 
 ### Feedback and what we changed
 | Feedback | What we did |
@@ -251,7 +265,7 @@ dots forms around them) and **C "Dinner table"** (branched animatic: age groups 
 | Folder / file | What |
 |---|---|
 | `exercises/` | The coursework: `W38_mapping`, `W39_data` (survey CSV, `data.json`, notebook), `W40_interviews` (3 interviews, criteria), `W41_concept`, `W43_prototyping` (directions, hand-sketch photos, AI draft, prototypes v1–v4, `prompts.md`), `W44_plan` (implementation and sprint plan), `W45_sprint1` (v5), `W46_sprint2` (v6), `W47_sprint3` (v7, v8, live room), `process-log.md` |
-| `Final-presentation/` | The final slides (HTML, PowerPoint, PDF), `build_deck.py` and the slide images |
+| `Final-presentation/` | The final slides (HTML, PowerPoint, PDF), the rationale (HTML, PDF), `build_deck.py` and the slide images |
 | `solutions/` | Worked versions of W38–W41 (mappings, analysis, findings with sources) |
 | `ai.html`, `w41.html`, `w43.html`, `exercises.html`, `index.html` | The site pages (rebuilt by the `build_page.py` scripts) |
 | `explore.py`, `data/`, `output/` | The warm-up practice (see below) |

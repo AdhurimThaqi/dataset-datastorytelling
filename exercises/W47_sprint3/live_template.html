@@ -8,7 +8,8 @@
 <!--
   Projector page for a live round (v8). Open live.html?room=hslu on the big screen: the audience scans the QR code,
   everyone plays the same round on their phone (v8.html?room=hslu), and their player name + score appear here.
-  Reads the same Supabase table as the game (only adding and reading are allowed). Click a name to hide it on this screen.
+  Reads the same Supabase tables as the game (only adding and reading are allowed): room_scores (finished rounds) and
+  room_progress (who joined, which level they're on). Click a name to hide it on this screen. R = room results vs. US adults.
   THIS FILE IS GENERATED from live_template.html by build.py.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,6 +57,65 @@ li.new{animation:flash 1.6s ease}
 .empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:22px;border:2px dashed var(--line);border-radius:18px}
 .tools{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
 .tools .sp{margin-right:auto}
+/* now playing: one chip per player still in the game, with a status line that matches their level */
+.playing h3{margin:0 0 10px;font:700 18px/1 var(--display);color:var(--ink2);display:flex;gap:8px;align-items:center}
+.playing h3 span{color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-height:30vh;overflow:hidden}
+.chip{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);max-width:100%}
+.chip .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--real),var(--ai));flex:none}
+.chip .ic .i{width:18px;height:18px}
+.chip b{font-size:clamp(15px,1.2vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12em}
+.chip span.st{font-size:clamp(13px,1vw,16px);color:var(--ink2);white-space:nowrap}
+.chip.more{padding:8px 14px;font-weight:700;color:var(--ink2)}
+.chip.join{animation:join .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes join{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+/* small, calm movements per level (not too much) */
+.s0 .i{animation:wave 1.6s ease-in-out infinite}
+.s1 .i{animation:blink 3s infinite}
+.s2 .i{animation:sway 2.4s ease-in-out infinite}
+.s3 .i{animation:spin 4s linear infinite}
+.s4 .i{animation:tilt 1.8s ease-in-out infinite}
+.s5 .i{animation:bob 1.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-18deg)}60%{transform:rotate(12deg)}}
+@keyframes blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* the leader */
+li:first-child .rk .i{color:var(--gold);width:30px;height:30px}
+li.lead{animation:lead 1.4s cubic-bezier(.3,1.5,.5,1)}
+li.lead .rk .i{animation:crown 1.4s ease}
+@keyframes lead{0%{transform:scale(.96);background:color-mix(in srgb,var(--gold) 30%,var(--panel))}40%{transform:scale(1.03)}100%{transform:none;background:var(--panel)}}
+@keyframes crown{0%{transform:translateY(-14px) scale(.4) rotate(-20deg);opacity:0}60%{transform:translateY(2px) scale(1.25)}100%{transform:none;opacity:1}}
+.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-160%);opacity:0;visibility:hidden;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 clamp(18px,1.6vw,24px)/1.2 var(--display);
+  display:flex;align-items:center;gap:10px;transition:transform .45s cubic-bezier(.3,1.4,.5,1);z-index:20;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast .i{color:var(--gold);width:24px;height:24px}
+/* the results reveal */
+.reveal{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);display:grid;place-items:center;padding:clamp(16px,3vw,48px);overflow:auto}
+.rvin{width:min(1200px,100%);display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px)}
+.rvkick{margin:0;font:700 14px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.reveal h2{margin:0;font:700 clamp(34px,4vw,64px)/1 var(--display);letter-spacing:-.03em}
+.winner{display:flex;align-items:center;gap:14px;font:700 clamp(20px,2vw,30px)/1.1 var(--display)}
+.winner .i{width:40px;height:40px;color:var(--gold);animation:crown 1.2s ease both .3s}
+.winner small{font:500 .7em system-ui;color:var(--ink2)}
+.rvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(10px,1.2vw,18px)}
+.rv{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(16px,1.6vw,26px);display:flex;flex-direction:column;gap:10px;
+  opacity:0;transform:translateY(18px);animation:rise .6s ease forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.rv .lb{font-size:clamp(15px,1.2vw,19px);color:var(--ink2);margin:0}
+.rv .big{font:700 clamp(44px,4.6vw,76px)/1 var(--display);letter-spacing:-.04em;background:linear-gradient(90deg,var(--real),var(--ai));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv .big small{font-size:.4em;letter-spacing:0}
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.bar{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l v" "t t";gap:4px 10px;align-items:center;font-size:clamp(14px,1.05vw,17px)}
+.bar span{grid-area:l}.bar b{grid-area:v}
+.bar i{grid-area:t;display:block;height:14px;border-radius:7px;background:var(--panel2);overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);border-radius:6px;background:var(--c,var(--ai));transform-origin:left;animation:grow 1s ease both;animation-delay:calc(var(--d,0s) + .3s)}
+@keyframes grow{from{transform:scaleX(0)}}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.rvnote{margin:0;font-size:14px;color:var(--muted)}
+#revClose{align-self:flex-start}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:22px;max-width:380px;width:calc(100% - 32px)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h3{font-size:22px;margin-bottom:8px}dialog p{color:var(--muted);font-size:15px;margin-bottom:12px}
@@ -84,10 +144,15 @@ dialog .danger{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:70
       <span class="pill" id="live"><i class="dot" id="dot"></i><span id="liveTxt">Live</span></span>
     </div>
     <ol id="board" aria-live="polite"></ol>
-    <div class="empty" id="empty">Waiting for the first scores…</div>
+    <div class="empty" id="empty">Scan the code to join. Names show up here.</div>
+    <section class="playing" id="playing" hidden aria-label="Now playing">
+      <h3>Now playing <span id="playN"></span></h3>
+      <div class="chips" id="chips"></div>
+    </section>
     <div class="tools">
       <span class="sp">Click a name to hide it on this screen.</span>
       <button id="unhide" hidden>{{i:eye-off}}<span id="unhideTxt">Show hidden</span></button>
+      <button id="resBtn" title="Room results vs. US adults (R)">{{i:sparkles}}<span>Results</span></button>
       <button id="clear" title="Delete every score in this room (host PIN)">{{i:refresh-cw}}<span>Clear room</span></button>
       <button id="full" title="Fullscreen (F)" aria-label="Fullscreen">{{i:maximize}}</button>
     </div>
@@ -102,8 +167,20 @@ dialog .danger{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:70
     </dialog>
   </section>
 </div>
+<div class="toast" id="toast" role="status"></div>
+<div class="reveal" id="reveal" hidden role="dialog" aria-modal="true" aria-labelledby="revT">
+  <div class="rvin">
+    <p class="rvkick" id="revKick"></p>
+    <h2 id="revT">This room vs. America</h2>
+    <div class="winner" id="winner"></div>
+    <div class="rvgrid" id="revGrid"></div>
+    <p class="rvnote" id="revNote"></p>
+    <button id="revClose">Back to the leaderboard</button>
+  </div>
+</div>
 <script>
 const DB = __ROOM__;
+const F = __FACTS__;   // US numbers from the survey CSV (same as the game)
 const q = new URLSearchParams(location.search);
 if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
 const clean = v => (v || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
@@ -115,7 +192,7 @@ const hiddenKey = () => "realOrAI.live.hidden." + room;
 let hidden = new Set(JSON.parse(localStorage.getItem(hiddenKey()) || "[]")), seen = new Set(), first = true;
 
 function setRoom(r) {
-  room = r; hidden = new Set(JSON.parse(localStorage.getItem(hiddenKey()) || "[]")); seen = new Set(); first = true;
+  room = r; hidden = new Set(JSON.parse(localStorage.getItem(hiddenKey()) || "[]")); seen = new Set(); first = true; joined = new Map(); leader = null; $("#chips").innerHTML = "";
   const u = new URL(location.href); u.searchParams.set("room", room); history.replaceState(null, "", u);
   $("#roomIn").value = room.toUpperCase();
   const game = new URL("v8.html", location.href); game.search = "?room=" + room;
@@ -126,30 +203,122 @@ function setRoom(r) {
 }
 $("#roomIn").addEventListener("change", e => { const r = clean(e.target.value); if (r.length >= 2) setRoom(r); else e.target.value = room.toUpperCase(); });
 
-async function poll() {
+let scores = [], prog = [], joined = new Map(), leader = null;   // joined: pid -> {name, step, at}
+const ICON = __ICONS__;
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+// a status line per level; a few versions each so it doesn't repeat. Kept light: one short line and a small movement
+const STATUS = [
+  ["eye", ["just joined", "is warming up", "is cracking their knuckles"]],
+  ["eye", ["is squinting at a mountain", "is zooming into a valley", "is cooking", "is judging a river", "is counting trees"]],
+  ["file-text", ["is reading a travel brochure", "is sniffing out a robot writer", "is checking every word"]],
+  ["target", ["is counting 100 dots", "is guessing like a pollster", "is cooking up a number"]],
+  ["scale", ["is fact-checking", "is weighing true against false", "is calling it… true?"]],
+  ["message-square-text", ["is sharing their feelings about AI", "is having a deep moment", "is answering the survey"]]];
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+let toastT;
+function toast(html) { const t = $("#toast"); t.innerHTML = html; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
+
+async function api(path) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
   try {
-    const r = await fetch(`${DB.url}/rest/v1/room_scores?room=eq.${room}&select=id,name,score,spotted,of_total&order=score.desc&limit=1000`,
-      { headers: { apikey: DB.key }, signal: ctl.signal });
-    if (!r.ok) throw new Error(r.status);
-    render(await r.json()); $("#dot").classList.remove("off"); $("#liveTxt").textContent = "Live";
-  } catch { $("#dot").classList.add("off"); $("#liveTxt").textContent = "Reconnecting…"; }
-  finally { clearTimeout(t); }
+    const r = await fetch(`${DB.url}/rest/v1/${path}`, { headers: { apikey: DB.key }, signal: ctl.signal });
+    if (!r.ok) throw new Error(r.status); return r.json();
+  } finally { clearTimeout(t); }
 }
-function render(rows) {
+async function poll() {
+  try {
+    [scores, prog] = await Promise.all([
+      api(`room_scores?room=eq.${room}&select=id,name,score,spotted,of_total,guess,feel,shape,created_at&order=score.desc&limit=1000`),
+      api(`room_progress?room=eq.${room}&select=pid,name,step,created_at&order=created_at.asc&limit=3000`).catch(() => [])]);   // older database: no lobby, scores still work
+    render(); $("#dot").classList.remove("off"); $("#liveTxt").textContent = "Live";
+  } catch { $("#dot").classList.add("off"); $("#liveTxt").textContent = "Reconnecting…"; }
+}
+const key = n => n.trim().toLowerCase();
+function bestPerName() {
   const best = new Map();   // one line per player name: their best round
-  rows.forEach(r => { const k = r.name.trim().toLowerCase(); if (!best.has(k) || best.get(k).score < r.score) best.set(k, r); });
-  const all = [...best.values()].sort((a, b) => b.score - a.score), shown = all.filter(r => !hidden.has(r.name.trim().toLowerCase()));
-  $("#count").textContent = all.length;
-  $("#board").innerHTML = shown.slice(0, 10).map((r, i) => {
+  scores.forEach(r => { const k = key(r.name); if (!best.has(k) || best.get(k).score < r.score) best.set(k, r); });
+  return [...best.values()].sort((a, b) => b.score - a.score);
+}
+function render() {
+  const all = bestPerName(), shown = all.filter(r => !hidden.has(key(r.name)));
+  // who's playing: the latest note per player; finished once a score with their name arrived after they joined
+  const fresh = new Set(), now = Date.now();
+  prog.forEach(p => {
+    const j = joined.get(p.pid);
+    if (!j) { joined.set(p.pid, { name: p.name, step: p.step, at: Date.parse(p.created_at), last: Date.parse(p.created_at) }); if (!first) fresh.add(p.pid); }
+    else { j.step = Math.max(j.step, p.step); j.last = Math.max(j.last, Date.parse(p.created_at)); }
+  });
+  const done = j => scores.some(r => key(r.name) === key(j.name) && Date.parse(r.created_at) >= j.at - 2000);
+  const playing = [...joined.entries()].filter(([, j]) => !done(j) && now - j.last < 10 * 60 * 1000 && !hidden.has(key(j.name)));
+  $("#count").textContent = Math.max(all.length, new Set([...joined.values()].map(j => key(j.name))).size);
+
+  // the leaderboard (fewer rows while many people are still playing, so it all fits on the projector)
+  const rows = playing.length > 6 ? 6 : 10;
+  $("#board").innerHTML = shown.slice(0, rows).map((r, i) => {
     const isNew = !first && !seen.has(r.id);
-    return `<li class="${isNew ? "new" : ""}" data-k="${esc(r.name.trim().toLowerCase())}" title="Click to hide on this screen"><span class="rk">${i + 1}</span><span class="nm">${esc(r.name)}</span>` +
+    return `<li class="${isNew ? "new" : ""}" data-k="${esc(key(r.name))}" title="Click to hide on this screen"><span class="rk">${i === 0 ? icon("trophy") : i + 1}</span><span class="nm">${esc(r.name)}</span>` +
       `<span class="sp">${r.spotted != null && r.of_total ? `${r.spotted}/${r.of_total} spotted` : ""}</span><span class="sc">${r.score.toLocaleString("en")}</span></li>`;
   }).join("");
-  rows.forEach(r => seen.add(r.id)); first = false;
-  $("#empty").style.display = shown.length ? "none" : "block";
+  scores.forEach(r => seen.add(r.id));
+  // a new leader: a short crown pop and one line at the top
+  const top = shown[0] ? key(shown[0].name) : null;
+  if (top && top !== leader) {
+    if (leader !== null && !first) { $("#board li")?.classList.add("lead"); toast(`${icon("trophy")}<span>${esc(shown[0].name)} takes the lead!</span>`); }
+    leader = top;
+  }
+  $("#empty").style.display = shown.length || playing.length ? "none" : "block";
   $("#unhide").hidden = !hidden.size; $("#unhideTxt").textContent = `Show hidden (${hidden.size})`;
+
+  // now playing
+  $("#playing").hidden = !playing.length; $("#playN").textContent = playing.length ? `· ${playing.length}` : "";
+  const MAX = 18, tick = Math.floor(now / 8000);   // the line changes every few seconds, not every poll
+  // update the chips in place (re-drawing them every poll would restart their little animations)
+  const box = $("#chips"), want = new Set(playing.slice(0, MAX).map(([pid]) => pid));
+  [...box.children].forEach(el => { if (!want.has(el.dataset.pid)) el.remove(); });
+  playing.slice(0, MAX).forEach(([pid, j]) => {
+    const st = Math.min(j.step, 5), [ic, lines] = STATUS[st], line = lines[(hash(pid) + tick) % lines.length];
+    let el = box.querySelector(`[data-pid="${pid}"]`);
+    if (!el) { el = document.createElement("div"); el.dataset.pid = pid; el.innerHTML = `<span class="ic"></span><b></b><span class="st"></span>`; if (!first || fresh.has(pid)) el.classList.add("join"); box.appendChild(el); }
+    if (el.dataset.st !== String(st)) { el.className = `chip s${st}${el.classList.contains("join") ? " join" : ""}`; el.querySelector(".ic").innerHTML = icon(ic); el.dataset.st = st; }
+    el.querySelector("b").textContent = j.name; el.querySelector(".st").textContent = line;
+  });
+  let more = box.querySelector(".more"); if (more) more.remove();
+  if (playing.length > MAX) { more = document.createElement("div"); more.className = "chip more"; more.textContent = `+${playing.length - MAX} more`; box.appendChild(more); }
+  first = false;
+  if (!$("#reveal").hidden) reveal();   // keep the results live while they're open
 }
+
+// ---------- room results: this room vs. US adults (from the survey CSV). Honest about size: a room is not a survey
+let lastSig = "";
+function reveal() {
+  const all = bestPerName().filter(r => !hidden.has(key(r.name))), n = all.length;
+  const avg = (rs, f) => rs.length ? rs.reduce((a, r) => a + f(r), 0) / rs.length : null;
+  const sp = all.filter(r => r.of_total), spot = avg(sp, r => 100 * r.spotted / r.of_total);
+  const gs = all.filter(r => r.guess != null), guess = avg(gs, r => r.guess);
+  const fs = all.filter(r => r.feel), conc = fs.length ? 100 * fs.filter(r => /concerned/.test(r.feel)).length / fs.length : null;
+  const ss = all.filter(r => r.shape), shape = ss.length ? 100 * ss.filter(r => r.shape === "can_shape").length / ss.length : null;
+  const R = v => Math.round(v);
+  const bar = (label, v, c) => `<div class="bar"><span>${label}</span><i style="--w:${Math.max(0, Math.min(100, v))}%;${c ? `--c:${c}` : ""}"></i><b>${R(v)}</b></div>`;
+  const card = (d, lb, big, bars) => `<div class="rv" style="--d:${d}s"><p class="lb">${lb}</p><div class="big">${big}</div><div class="bars">${bars}</div></div>`;
+  const cards = [];
+  if (spot != null) cards.push(card(0, "This room spotted the fakes", `${R(spot)}<small>%</small>`,
+    `<p class="lb" style="margin:0">Telling real from fake is hard. <b>${F.seen} in 100</b> US adults already see people around them struggle with it.</p>`));
+  if (guess != null) cards.push(card(.15, "You guessed, on average", `${R(guess)}<small> in 100</small>`,
+    bar("This room", guess, "var(--real)") + bar("Real answer", F.seen)));
+  if (conc != null) cards.push(card(.3, "Concerned about AI", `${R(conc)}<small> in 100</small>`,
+    bar("This room", conc, "var(--real)") + bar("US adults", F.concerned)));
+  if (shape != null) cards.push(card(.45, "“People like me can shape AI”", `${R(shape)}<small> in 100</small>`,
+    bar("This room", shape, "var(--real)") + bar("US 18–34", F.shape1834) + bar("All US adults", F.shape)));
+  const sig = JSON.stringify([n, spot, guess, conc, shape, all[0] && all[0].name, all[0] && all[0].score]);
+  if (sig === lastSig) return; lastSig = sig;   // only redraw when something changed, so the cards don't replay every poll
+  $("#revKick").textContent = `Room ${room.toUpperCase()} · ${n} player${n === 1 ? "" : "s"}`;
+  $("#winner").innerHTML = all[0] ? `${icon("trophy")}<span>${esc(all[0].name)} wins <small>· ${all[0].score.toLocaleString("en")} points</small></span>` : "";
+  $("#revGrid").innerHTML = cards.join("") || `<div class="empty">No finished rounds yet.</div>`;
+  $("#revNote").textContent = `This room is ${n} player${n === 1 ? "" : "s"}, not a representative survey. US numbers: Americans on AI (Athena Insights / NORC), ${F.dates}, n = ${F.n.toLocaleString("en")}.`;
+}
+function openReveal() { if (!$("#reveal").hidden) return; $("#reveal").hidden = false; lastSig = ""; reveal(); $("#revClose").focus(); }
+function closeReveal() { $("#reveal").hidden = true; $("#resBtn").focus(); }
+$("#resBtn").onclick = openReveal; $("#revClose").onclick = closeReveal;
 $("#board").addEventListener("click", e => {
   const li = e.target.closest("li"); if (!li) return;
   hidden.add(li.dataset.k); localStorage.setItem(hiddenKey(), JSON.stringify([...hidden])); poll();
@@ -166,14 +335,19 @@ $("#clearForm").addEventListener("submit", async e => {
     if (r.status === 400 || r.status === 401 || r.status === 403) { $("#clearErr").textContent = "Wrong PIN."; return; }
     if (!r.ok) throw new Error(r.status);
     const n = await r.json();
-    hidden.clear(); localStorage.removeItem(hiddenKey()); seen = new Set(); first = true;
+    hidden.clear(); localStorage.removeItem(hiddenKey()); seen = new Set(); first = true; joined = new Map(); leader = null; $("#chips").innerHTML = "";
     $("#clearDlg").close(); await poll(); $("#liveTxt").textContent = `Cleared ${n} score${n === 1 ? "" : "s"}`;
   } catch { $("#clearErr").textContent = "No connection. Try again."; }
   finally { go.disabled = false; }
 });
 const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 $("#full").onclick = full;
-addEventListener("keydown", e => { if ((e.key === "f" || e.key === "F") && e.target.tagName !== "INPUT" && !$("#clearDlg").open) full(); });
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || $("#clearDlg").open) return;
+  if (e.key === "f" || e.key === "F") full();
+  else if (e.key === "r" || e.key === "R") $("#reveal").hidden ? openReveal() : closeReveal();
+  else if (e.key === "Escape" && !$("#reveal").hidden) closeReveal();
+});
 setRoom(room);
 setInterval(poll, 3000);
 </script>

@@ -120,6 +120,13 @@ print("wrote", HERE / "v8.html")
 # the projector page for a live round: QR code + room leaderboard (same database, same icons)
 live = (HERE / "live_template.html").read_text(encoding="utf-8")
 live = re.sub(r"\{\{i:([a-z0-9-]+)(?: ([a-z0-9-]+))?\}\}", svg, live).replace("__ROOM__", json.dumps(room))
+# the room results ("this room vs. US adults") use the same numbers as the game, rounded the same way (in100 = Math.round)
+tot, y = data["groups"]["total"], data["groups"]["age_18_34"]
+facts = {"seen": data["hook"]["dots"]["have_seen"],
+         "concerned": round(tot["sentiment"]["somewhat_concerned"] + tot["sentiment"]["very_concerned"]),
+         "shape": round(tot["agency"]["can_shape"]), "shape1834": round(y["agency"]["can_shape"]),
+         "dates": data["dates"], "n": data["n"]}
+live = live.replace("__FACTS__", json.dumps(facts, ensure_ascii=False)).replace("__ICONS__", json.dumps(icons, ensure_ascii=False))
 (HERE / "live.html").write_text(live, encoding="utf-8")
 print("wrote", HERE / "live.html")
 if D.missing:

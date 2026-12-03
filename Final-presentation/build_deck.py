@@ -163,7 +163,7 @@ picture(s_play, IMG / "qr-hslu.png", "Shape 4", "QR code that opens the game in 
 foot(s_play, 2)
 notes(s_play, "Now it's your turn. Switch to live.html?room=hslu (press F for fullscreen); if old test scores are there, "
               "press Clear room and enter the host PIN first. Give it about four minutes and take questions while the scores come in. "
-              "You already know the 57 now, so see if you remember it. Then show the top 10, congratulate the winner, and go to the last slide. "
+              "You already know the 57 now, so see if you remember it. When most have finished, press R: This room vs. America. Congratulate the winner, then go to the last slide. "
               "If the Wi-Fi fails: play it yourself on the phone with screen mirroring.")
 
 # 3 · why

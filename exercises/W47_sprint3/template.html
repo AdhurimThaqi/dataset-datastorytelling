@@ -918,6 +918,7 @@ function confetti(n = 80) {
 function screen(id) { $$("section").forEach(s => s.classList.toggle("on", s.id === id)); document.body.classList.toggle("atintro", id === "s-intro"); $("#sheetBtn").setAttribute("aria-label", id === "s-intro" ? "Open the leaderboard" : "Open your progress, field notes and leaderboard"); closeSheet(); }
 function level(i) {
   clearAll(); S.lv = i; hud();
+  if (i < LEVELS.length) roomStep(i + 1);   // the projector shows which level each player is on
   if (i >= LEVELS.length) return end();
   const L = LEVELS[i];
   $("#lvNum").textContent = `Level ${i + 1} of ${LEVELS.length}`; $("#lvIcon").innerHTML = I(L.ic, "i-xl"); $("#lvName").textContent = L.name; $("#lvBlurb").textContent = L.blurb;
@@ -1262,7 +1263,8 @@ function end() {
   $("#shareUrl").value = u.toString();
   shareCard(right, of);
   $("#shareCard").hidden = false;   // also in a room: the link carries its own pictures, so friends can play it later
-  if (ROOM && !q.has("step")) roomSend({ room: ROOM, name: (S.name || "Player").slice(0, 18), score: Math.min(5000, S.score), spotted: right, of_total: of });
+  if (ROOM && !q.has("step")) roomSend({ room: ROOM, name: (S.name || "Player").slice(0, 18), score: Math.min(5000, S.score), spotted: right, of_total: of,
+    guess: S.bossGuess ?? null, feel: S.you1 || null, shape: S.you2 || null });   // the guess and two answers only feed the room's totals
   const pos = board.findIndex(b => b.id === me.id) + 1;
   if (pos === 1 && board.length > 1) { toast("New high score on this device!"); confetti(120); }
   else if (pos <= 3) confetti(70);
@@ -1272,7 +1274,7 @@ function renderBoard() {
   $("#board").innerHTML = board.map(b => `<li class="${b.id && b.id === S.myId ? "me" : ""} ${b.vs ? "vs" : ""}"><span>${esc(b.name)}${b.id && b.id === S.myId ? " (you)" : ""}${b.friend ? ` <span title="Via challenge link">${I("link", "i-sm")}</span>` : ""}<span class="sub">${b.vs ? "score to beat" : b.friend ? `via challenge link · ${b.date}` : `${b.right}/${b.of || 10} spotted · ${b.date}`}</span></span><span class="pts">${b.score.toLocaleString("en")}</span></li>`).join("");
   $("#boardEmpty").style.display = board.length ? "none" : "block";
 }
-// ---------- the room: send the score, then show your place (only name, score and "x of 8" are sent) ----------
+// ---------- the room: send the score, then show your place (name, score, "x of 8", plus the guess and two answers for the room totals) ----------
 async function roomApi(path, opt = {}) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
   try {
@@ -1281,6 +1283,11 @@ async function roomApi(path, opt = {}) {
     if (!r.ok) throw new Error(r.status);
     return r.status === 201 || r.status === 204 ? null : r.json();
   } finally { clearTimeout(t); }
+}
+// lobby + live status: a tiny note when you join (0) and when each level starts (1-5). Fire and forget: if it fails, the game goes on
+function roomStep(step) {
+  if (!ROOM || q.has("step") || !S.pid) return;
+  roomApi("room_progress", { method: "POST", body: JSON.stringify({ room: ROOM, pid: S.pid, name: (S.name || "Player").slice(0, 18), step }), headers: { Prefer: "return=minimal" } }).catch(() => {});
 }
 async function roomSend(row, tries = 0) {
   const card = $("#roomCard"); card.hidden = false; $("#roomRetry").hidden = true;
@@ -1388,7 +1395,7 @@ $("#nameIn").value = S.name;
 $("#nameIn").oninput = e => { S.name = e.target.value.trim().slice(0, 18); hud(); };
 $("#dice").onclick = () => { S.name = randomName(); $("#nameIn").value = S.name; hud(); };
 if (ROOM) {
-  $("#challenge").innerHTML = `You're playing in room <b>${esc(ROOM.toUpperCase())}</b>: everyone here gets the same pictures. At the end, your <b>player name and score</b> appear on the big screen.`;
+  $("#challenge").innerHTML = `You're playing in room <b>${esc(ROOM.toUpperCase())}</b>: everyone here gets the same pictures. Your <b>player name</b>, the level you're on and your <b>score</b> appear on the big screen. Your guesses only count toward the room's totals.`;
   $("#challenge").classList.add("on");
 } else if (vs) {
   const fmt = n => n.toLocaleString("en"), t = vs.them;
@@ -1417,7 +1424,9 @@ function startGame() {
   fresh(); S.name = keepName; S.playedOnce = keepPlayed; S.items = last;
   $("#notes").innerHTML = ""; $("#notesEmpty").style.display = ""; $("#noteCnt").textContent = 0; S.unread = 0; $("#hudNotes").dataset.c = 0;
   $$("#badges div").forEach(d => d.classList.remove("on"));
-  tab("you"); draw(); level(0);
+  tab("you"); draw();
+  S.pid = Math.random().toString(36).slice(2, 12).padEnd(8, "0"); roomStep(0);   // "joined" on the projector
+  level(0);
 }
 $("#start").onclick = () => { startGame(); };
 $("#again").onclick = () => { clearAll(); screen("s-intro"); S.lv = -1; hud(); $("#hudLv").textContent = "Real or AI?"; $("#hudIc").innerHTML = I("gamepad-2", "i-sm"); };

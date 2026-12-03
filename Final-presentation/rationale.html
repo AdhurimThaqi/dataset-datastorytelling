@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real or AI? · Rationale</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Short rationale for the final submission (max. 2 pages). Print to PDF: rationale.pdf (A4, 2 pages). -->
+<style>
+:root{--ink:#0B0C14;--ink2:#3d4150;--mut:#6b7080;--teal:#0E7490;--line:#dfe3ea;--bg2:#F1F5F9}
+*{box-sizing:border-box}
+html{background:#e9edf2}
+body{margin:0;font:400 10.15pt/1.43 Outfit,system-ui,sans-serif;color:var(--ink)}
+.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:13mm 16mm 12mm;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+header{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:10px}
+header img{width:46px;height:46px;border-radius:11px}
+h1{font:700 23pt/1 Syne,sans-serif;letter-spacing:-.02em;margin:0}
+.meta{margin:4px 0 0;color:var(--mut);font-size:9pt}
+h2{font:700 11.5pt/1.2 Syne,sans-serif;margin:9px 0 3px;color:var(--teal)}
+p{margin:0 0 5px}
+ul{margin:2px 0 5px;padding-left:16px}li{margin:0 0 2px}
+b{font-weight:600}
+.key{background:var(--bg2);border-left:4px solid var(--teal);padding:7px 11px;margin:6px 0 4px;font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 4px}
+.nums div{border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.nums b{display:block;font:700 15pt/1 Syne,sans-serif;color:var(--teal)}
+.nums span{font-size:8.6pt;color:var(--ink2);line-height:1.25;display:block;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:4px 0 5px}
+td,th{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:8.4pt;text-transform:uppercase;letter-spacing:.04em}
+.foot{margin-top:9px;padding-top:6px;border-top:1px solid var(--line);font-size:8.4pt;color:var(--mut)}
+a{color:var(--teal)}
+@page{size:A4;margin:0}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <img src="img/favicon.png" alt="">
+  <div><h1>Real or AI? · Rationale</h1>
+  <p class="meta">Adhurim Thaqi · Data Storytelling HS26 · HSLU · final presentation to Interactive Things, 17.12.2026 · Lecturers: Alain Leclerc von Bonin, Gordan Savičić, Fiona Zellweger</p></div>
+</header>
+
+<h2>1 · The question</h2>
+<p>My target group is students and young professionals in Switzerland, aged 20 to 35, who use AI every week but haven't made up their minds about it.
+In three interviews, every person told me about a moment they couldn't tell whether something was real. None of them reads surveys; their picture of
+"what people think about AI" comes from Reddit threads, comments and polls. One of them put the problem in one sentence: <i>"The challenge is knowing whether
+the people commenting represent the wider population or just a very vocal group."</i> A representative survey answers exactly that question, but only if
+people actually look at it.</p>
+
+<h2>2 · The data and the message</h2>
+<p>I use <b>Americans on AI</b> (Athena Insights, fieldwork by NORC at the University of Chicago), the latest wave from 10–14 September 2026, n = 1,083
+US adults. The June pilot is left out because it used a different method. The story I tell:</p>
+<p class="key">Most Americans are worried about AI, and most think it's coming anyway. Younger adults are more likely than older adults to think it can still be shaped.</p>
+<div class="nums">
+  <div><b>57 in 100</b><span>already see people around them struggle to tell real from fake</span></div>
+  <div><b>69 in 100</b><span>are concerned about AI (somewhat or very)</span></div>
+  <div><b>68 in 100</b><span>say AI is coming into our lives whether we want it or not</span></div>
+  <div><b>27 vs 8</b><span>in 100 aged 18–34 vs 65+ think people like them can shape it</span></div>
+</div>
+
+<h2>3 · Why a game: feel it first, then see the number</h2>
+<p>The central decision was the order. If I show "57 in 100" first, it is one more statistic. So the game makes you <b>experience the problem before you
+read the number</b>. Level 1 shows photos of Swiss mountain valleys, a scene the audience knows, and asks: real photo or AI? After two easy pictures it
+switches to hard mode: new 2026 image models against real photos that look too good. Almost everyone gets some wrong. Then comes the number: 57 in 100
+Americans already see people around them struggling with this. Being fooled turns from a private mistake into a shared experience, which is the point of
+the whole piece.</p>
+<p>The data levels follow the "guess first" idea from the NYT's <i>You Draw It</i> (2015): you guess the 57 on a grid of 100 dots, judge three claims about
+AI risks and families as true or false, and finally answer the survey's own two questions before you see how America answered. Guessing before seeing makes the
+gap between your expectation and the data visible, and it makes the number stick: in the first test all three testers still remembered the 57 two minutes
+later. The other references were <i>Which Face Is Real?</i> (the real-or-fake mechanic) and Pew's <i>Political Typology Quiz</i> (placing yourself among
+the population).</p>
+
+<h2>4 · Design decisions</h2>
+<ul>
+  <li><b>Phone first, about four minutes, five levels.</b> Every playing screen fits a real phone without scrolling; after each answer the result slides
+  over the picture and the game moves on by itself.</li>
+  <li><b>One kind of scene.</b> All 35 pictures show Swiss river valleys and are cropped, resized, compressed and renamed the same way, so neither the
+  subject nor the file gives the answer away.</li>
+  <li><b>The game layer serves the learning.</b> Hints say what to look at, never the answer. Every answer adds a clue ("how to spot AI") or a survey fact
+  to your field notes. Points, streaks and badges keep people going through the data levels, not only the pictures.</li>
+  <li><b>Social by design.</b> A challenge link sends a friend the same round with your score to beat. In the live room the audience plays together:
+  the projector shows who joined, what level everyone is on, the leaderboard, and at the end <b>"This room vs. America"</b>, the room's own answers next to
+  the survey's. The audience becomes a small dataset of its own.</li>
+  <li><b>Accessible.</b> Alt texts for all pictures (never the answer), right and wrong shown with an icon and a word as well as colour, keyboard play,
+  reduced motion, light and dark mode.</li>
+</ul>
+</div>
+
+<div class="page">
+<h2>5 · Honesty rules</h2>
+<p>Because this is real survey data shown to the people who publish it, I set rules early and built them into the code:</p>
+<ul>
+  <li><b>No hand-typed numbers.</b> Every survey number is generated from the official CSV, and a check script compares the page with the data:
+  149 checks, 0 mismatches.</li>
+  <li><b>Margin of error.</b> Differences smaller than the margin of error are called "too close to call", never a difference. The age gap (18–34:
+  27 in 100, n = 203; 65+: 8 in 100) is larger than the margin, so the key message may say it.</li>
+  <li><b>No wrong number left behind.</b> In true or false, some claims use a wrong number on purpose; after each answer the real number is always shown.</li>
+  <li><b>Clear about whose opinions these are.</b> The game says these are US adults, with the dates and sample size. The room results say "not a
+  representative survey" and how many players took part.</li>
+  <li><b>Neutral towards AI and open about AI use.</b> The code was built with Claude; the hard-mode pictures were generated in Figma AI; the AI texts were
+  written by Claude. The human texts come word for word from Wikivoyage versions saved before ChatGPT existed. All of this is named in the game and the
+  process log.</li>
+</ul>
+
+<h2>6 · How testing shaped it</h2>
+<p>The prototype went through eight versions between October and December. The most important changes each came from a test or a review:</p>
+<table>
+  <tr><th>What we learned</th><th>What changed</th></tr>
+  <tr><td>Test (3 testers, v3): fun and clear, the 57 stuck, but the same four pictures got predictable</td><td>A pool of 35 pictures, new ones every round</td></tr>
+  <tr><td>Mentoring: the pictures were too easy; only pictures was too narrow</td><td>Hard mode with 2026 models, a text round, hints that teach</td></tr>
+  <tr><td>Mentoring: the game feeling stopped after the pictures</td><td>The survey data became game levels with points, notes and a leaderboard</td></tr>
+  <tr><td>Coaching: too much text, "more or fewer" unclear, no clicking</td><td>7 → 5 levels, helper texts removed, tap and click everywhere</td></tr>
+  <tr><td>Own phone test: one level needed scrolling</td><td>Every screen measured at four real phone heights</td></tr>
+  <tr><td>Final feedback: "challenge a friend" was hard to find</td><td>Moved under the final score, with its own colour</td></tr>
+</table>
+
+<h2>7 · Limits and what comes next</h2>
+<ul>
+  <li><b>US data for a Swiss audience.</b> The game uses the survey as a mirror ("how do you compare with Americans?"), not as Swiss opinion. A Swiss
+  survey wave would be the natural next step and would let the room compare itself with its own country.</li>
+  <li><b>Small groups.</b> Age groups have a margin of error of up to about ±9 points, which is why only the one clear age gap is told.</li>
+  <li><b>The pictures age.</b> Image models improve every few months, so hard mode needs a refreshed picture pool to stay hard.</li>
+  <li><b>One wave.</b> The survey runs every two weeks; showing how opinions move over time would make the story stronger, and the code is built so a
+  new wave only needs a new CSV.</li>
+</ul>
+
+<p class="foot"><b>Links:</b> game <a href="https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html">adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html</a>
+· live room <a href="https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/live.html?room=hslu">…/live.html?room=hslu</a>
+· process and sources <a href="https://adhurimthaqi.github.io/dataset-datastorytelling/">adhurimthaqi.github.io/dataset-datastorytelling</a>.
+<b>Source:</b> Athena Insights &amp; NORC at the University of Chicago (2026), <i>Americans on AI</i>, wave 10–14 Sep 2026, americanson.ai.</p>
+</div>
+</body>
+</html>

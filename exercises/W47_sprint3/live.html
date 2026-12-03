@@ -8,7 +8,8 @@
 <!--
   Projector page for a live round (v8). Open live.html?room=hslu on the big screen: the audience scans the QR code,
   everyone plays the same round on their phone (v8.html?room=hslu), and their player name + score appear here.
-  Reads the same Supabase table as the game (only adding and reading are allowed). Click a name to hide it on this screen.
+  Reads the same Supabase tables as the game (only adding and reading are allowed): room_scores (finished rounds) and
+  room_progress (who joined, which level they're on). Click a name to hide it on this screen. R = room results vs. US adults.
   THIS FILE IS GENERATED from live_template.html by build.py.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,6 +57,65 @@ li.new{animation:flash 1.6s ease}
 .empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:22px;border:2px dashed var(--line);border-radius:18px}
 .tools{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
 .tools .sp{margin-right:auto}
+/* now playing: one chip per player still in the game, with a status line that matches their level */
+.playing h3{margin:0 0 10px;font:700 18px/1 var(--display);color:var(--ink2);display:flex;gap:8px;align-items:center}
+.playing h3 span{color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-height:30vh;overflow:hidden}
+.chip{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);max-width:100%}
+.chip .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--real),var(--ai));flex:none}
+.chip .ic .i{width:18px;height:18px}
+.chip b{font-size:clamp(15px,1.2vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12em}
+.chip span.st{font-size:clamp(13px,1vw,16px);color:var(--ink2);white-space:nowrap}
+.chip.more{padding:8px 14px;font-weight:700;color:var(--ink2)}
+.chip.join{animation:join .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes join{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+/* small, calm movements per level (not too much) */
+.s0 .i{animation:wave 1.6s ease-in-out infinite}
+.s1 .i{animation:blink 3s infinite}
+.s2 .i{animation:sway 2.4s ease-in-out infinite}
+.s3 .i{animation:spin 4s linear infinite}
+.s4 .i{animation:tilt 1.8s ease-in-out infinite}
+.s5 .i{animation:bob 1.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-18deg)}60%{transform:rotate(12deg)}}
+@keyframes blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* the leader */
+li:first-child .rk .i{color:var(--gold);width:30px;height:30px}
+li.lead{animation:lead 1.4s cubic-bezier(.3,1.5,.5,1)}
+li.lead .rk .i{animation:crown 1.4s ease}
+@keyframes lead{0%{transform:scale(.96);background:color-mix(in srgb,var(--gold) 30%,var(--panel))}40%{transform:scale(1.03)}100%{transform:none;background:var(--panel)}}
+@keyframes crown{0%{transform:translateY(-14px) scale(.4) rotate(-20deg);opacity:0}60%{transform:translateY(2px) scale(1.25)}100%{transform:none;opacity:1}}
+.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-160%);opacity:0;visibility:hidden;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 clamp(18px,1.6vw,24px)/1.2 var(--display);
+  display:flex;align-items:center;gap:10px;transition:transform .45s cubic-bezier(.3,1.4,.5,1);z-index:20;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast .i{color:var(--gold);width:24px;height:24px}
+/* the results reveal */
+.reveal{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);display:grid;place-items:center;padding:clamp(16px,3vw,48px);overflow:auto}
+.rvin{width:min(1200px,100%);display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px)}
+.rvkick{margin:0;font:700 14px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.reveal h2{margin:0;font:700 clamp(34px,4vw,64px)/1 var(--display);letter-spacing:-.03em}
+.winner{display:flex;align-items:center;gap:14px;font:700 clamp(20px,2vw,30px)/1.1 var(--display)}
+.winner .i{width:40px;height:40px;color:var(--gold);animation:crown 1.2s ease both .3s}
+.winner small{font:500 .7em system-ui;color:var(--ink2)}
+.rvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(10px,1.2vw,18px)}
+.rv{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(16px,1.6vw,26px);display:flex;flex-direction:column;gap:10px;
+  opacity:0;transform:translateY(18px);animation:rise .6s ease forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.rv .lb{font-size:clamp(15px,1.2vw,19px);color:var(--ink2);margin:0}
+.rv .big{font:700 clamp(44px,4.6vw,76px)/1 var(--display);letter-spacing:-.04em;background:linear-gradient(90deg,var(--real),var(--ai));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv .big small{font-size:.4em;letter-spacing:0}
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.bar{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l v" "t t";gap:4px 10px;align-items:center;font-size:clamp(14px,1.05vw,17px)}
+.bar span{grid-area:l}.bar b{grid-area:v}
+.bar i{grid-area:t;display:block;height:14px;border-radius:7px;background:var(--panel2);overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);border-radius:6px;background:var(--c,var(--ai));transform-origin:left;animation:grow 1s ease both;animation-delay:calc(var(--d,0s) + .3s)}
+@keyframes grow{from{transform:scaleX(0)}}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.rvnote{margin:0;font-size:14px;color:var(--muted)}
+#revClose{align-self:flex-start}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:22px;max-width:380px;width:calc(100% - 32px)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h3{font-size:22px;margin-bottom:8px}dialog p{color:var(--muted);font-size:15px;margin-bottom:12px}
@@ -84,10 +144,15 @@ dialog .danger{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:70
       <span class="pill" id="live"><i class="dot" id="dot"></i><span id="liveTxt">Live</span></span>
     </div>
     <ol id="board" aria-live="polite"></ol>
-    <div class="empty" id="empty">Waiting for the first scores…</div>
+    <div class="empty" id="empty">Scan the code to join. Names show up here.</div>
+    <section class="playing" id="playing" hidden aria-label="Now playing">
+      <h3>Now playing <span id="playN"></span></h3>
+      <div class="chips" id="chips"></div>
+    </section>
     <div class="tools">
       <span class="sp">Click a name to hide it on this screen.</span>
       <button id="unhide" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></svg><span id="unhideTxt">Show hidden</span></button>
+      <button id="resBtn" title="Room results vs. US adults (R)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg><span>Results</span></button>
       <button id="clear" title="Delete every score in this room (host PIN)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg><span>Clear room</span></button>
       <button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg></button>
     </div>
@@ -102,8 +167,20 @@ dialog .danger{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:70
     </dialog>
   </section>
 </div>
+<div class="toast" id="toast" role="status"></div>
+<div class="reveal" id="reveal" hidden role="dialog" aria-modal="true" aria-labelledby="revT">
+  <div class="rvin">
+    <p class="rvkick" id="revKick"></p>
+    <h2 id="revT">This room vs. America</h2>
+    <div class="winner" id="winner"></div>
+    <div class="rvgrid" id="revGrid"></div>
+    <p class="rvnote" id="revNote"></p>
+    <button id="revClose">Back to the leaderboard</button>
+  </div>
+</div>
 <script>
 const DB = {"url": "https://yrkezrnjkvlzoiuzvfis.supabase.co", "key": "sb_publishable_9u_bjW31qgG3O6EWmYMKIg_8zotT74J"};
+const F = {"seen": 57, "concerned": 69, "shape": 17, "shape1834": 27, "dates": "10–14 Sep 2026", "n": 1083};   // US numbers from the survey CSV (same as the game)
 const q = new URLSearchParams(location.search);
 if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
 const clean = v => (v || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
@@ -115,7 +192,7 @@ const hiddenKey = () => "realOrAI.live.hidden." + room;
 let hidden = new Set(JSON.parse(localStorage.getItem(hiddenKey()) || "[]")), seen = new Set(), first = true;
 
 function setRoom(r) {
-  room = r; hidden = new Set(JSON.parse(localStorage.getItem(hiddenKey()) || "[]")); seen = new Set(); first = true;
+  room = r; hidden = new Set(JSON.parse(localStorage.getItem(hiddenKey()) || "[]")); seen = new Set(); first = true; joined = new Map(); leader = null; $("#chips").innerHTML = "";
   const u = new URL(location.href); u.searchParams.set("room", room); history.replaceState(null, "", u);
   $("#roomIn").value = room.toUpperCase();
   const game = new URL("v8.html", location.href); game.search = "?room=" + room;
@@ -126,30 +203,122 @@ function setRoom(r) {
 }
 $("#roomIn").addEventListener("change", e => { const r = clean(e.target.value); if (r.length >= 2) setRoom(r); else e.target.value = room.toUpperCase(); });
 
-async function poll() {
+let scores = [], prog = [], joined = new Map(), leader = null;   // joined: pid -> {name, step, at}
+const ICON = {"star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "menu": "<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /> <path d=\"M4 22h16\" /> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\" /> <path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\" /> <path d=\"M6 18h.01\" /> <path d=\"M10 14h.01\" /> <path d=\"M15 6h.01\" /> <path d=\"M18 9h.01\" />", "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "lightbulb-off": "<path d=\"M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5\" /> <path d=\"m2 2 20 20\" /> <path d=\"M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "scale": "<path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" />", "message-square-text": "<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" /> <path d=\"M7 11h10\" /> <path d=\"M7 15h6\" /> <path d=\"M7 7h8\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "zap": "<path d=\"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z\" />", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />", "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "equal": "<line x1=\"5\" x2=\"19\" y1=\"9\" y2=\"9\" /> <line x1=\"5\" x2=\"19\" y1=\"15\" y2=\"15\" />", "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />", "gamepad-2": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\" />", "swords": "<path d=\"m13 19 6-6\" /> <path d=\"M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5\" /> <path d=\"m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586\" /> <path d=\"m16 16 4 4\" /> <path d=\"m19 21 2-2\" /> <path d=\"m5 14 4 4\" /> <path d=\"m5 21-2-2\" /> <path d=\"M7.5 16.5 4 20\" />", "medal": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> <path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "eye-off": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />"};
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+// a status line per level; a few versions each so it doesn't repeat. Kept light: one short line and a small movement
+const STATUS = [
+  ["eye", ["just joined", "is warming up", "is cracking their knuckles"]],
+  ["eye", ["is squinting at a mountain", "is zooming into a valley", "is cooking", "is judging a river", "is counting trees"]],
+  ["file-text", ["is reading a travel brochure", "is sniffing out a robot writer", "is checking every word"]],
+  ["target", ["is counting 100 dots", "is guessing like a pollster", "is cooking up a number"]],
+  ["scale", ["is fact-checking", "is weighing true against false", "is calling it… true?"]],
+  ["message-square-text", ["is sharing their feelings about AI", "is having a deep moment", "is answering the survey"]]];
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+let toastT;
+function toast(html) { const t = $("#toast"); t.innerHTML = html; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
+
+async function api(path) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
   try {
-    const r = await fetch(`${DB.url}/rest/v1/room_scores?room=eq.${room}&select=id,name,score,spotted,of_total&order=score.desc&limit=1000`,
-      { headers: { apikey: DB.key }, signal: ctl.signal });
-    if (!r.ok) throw new Error(r.status);
-    render(await r.json()); $("#dot").classList.remove("off"); $("#liveTxt").textContent = "Live";
-  } catch { $("#dot").classList.add("off"); $("#liveTxt").textContent = "Reconnecting…"; }
-  finally { clearTimeout(t); }
+    const r = await fetch(`${DB.url}/rest/v1/${path}`, { headers: { apikey: DB.key }, signal: ctl.signal });
+    if (!r.ok) throw new Error(r.status); return r.json();
+  } finally { clearTimeout(t); }
 }
-function render(rows) {
+async function poll() {
+  try {
+    [scores, prog] = await Promise.all([
+      api(`room_scores?room=eq.${room}&select=id,name,score,spotted,of_total,guess,feel,shape,created_at&order=score.desc&limit=1000`),
+      api(`room_progress?room=eq.${room}&select=pid,name,step,created_at&order=created_at.asc&limit=3000`).catch(() => [])]);   // older database: no lobby, scores still work
+    render(); $("#dot").classList.remove("off"); $("#liveTxt").textContent = "Live";
+  } catch { $("#dot").classList.add("off"); $("#liveTxt").textContent = "Reconnecting…"; }
+}
+const key = n => n.trim().toLowerCase();
+function bestPerName() {
   const best = new Map();   // one line per player name: their best round
-  rows.forEach(r => { const k = r.name.trim().toLowerCase(); if (!best.has(k) || best.get(k).score < r.score) best.set(k, r); });
-  const all = [...best.values()].sort((a, b) => b.score - a.score), shown = all.filter(r => !hidden.has(r.name.trim().toLowerCase()));
-  $("#count").textContent = all.length;
-  $("#board").innerHTML = shown.slice(0, 10).map((r, i) => {
+  scores.forEach(r => { const k = key(r.name); if (!best.has(k) || best.get(k).score < r.score) best.set(k, r); });
+  return [...best.values()].sort((a, b) => b.score - a.score);
+}
+function render() {
+  const all = bestPerName(), shown = all.filter(r => !hidden.has(key(r.name)));
+  // who's playing: the latest note per player; finished once a score with their name arrived after they joined
+  const fresh = new Set(), now = Date.now();
+  prog.forEach(p => {
+    const j = joined.get(p.pid);
+    if (!j) { joined.set(p.pid, { name: p.name, step: p.step, at: Date.parse(p.created_at), last: Date.parse(p.created_at) }); if (!first) fresh.add(p.pid); }
+    else { j.step = Math.max(j.step, p.step); j.last = Math.max(j.last, Date.parse(p.created_at)); }
+  });
+  const done = j => scores.some(r => key(r.name) === key(j.name) && Date.parse(r.created_at) >= j.at - 2000);
+  const playing = [...joined.entries()].filter(([, j]) => !done(j) && now - j.last < 10 * 60 * 1000 && !hidden.has(key(j.name)));
+  $("#count").textContent = Math.max(all.length, new Set([...joined.values()].map(j => key(j.name))).size);
+
+  // the leaderboard (fewer rows while many people are still playing, so it all fits on the projector)
+  const rows = playing.length > 6 ? 6 : 10;
+  $("#board").innerHTML = shown.slice(0, rows).map((r, i) => {
     const isNew = !first && !seen.has(r.id);
-    return `<li class="${isNew ? "new" : ""}" data-k="${esc(r.name.trim().toLowerCase())}" title="Click to hide on this screen"><span class="rk">${i + 1}</span><span class="nm">${esc(r.name)}</span>` +
+    return `<li class="${isNew ? "new" : ""}" data-k="${esc(key(r.name))}" title="Click to hide on this screen"><span class="rk">${i === 0 ? icon("trophy") : i + 1}</span><span class="nm">${esc(r.name)}</span>` +
       `<span class="sp">${r.spotted != null && r.of_total ? `${r.spotted}/${r.of_total} spotted` : ""}</span><span class="sc">${r.score.toLocaleString("en")}</span></li>`;
   }).join("");
-  rows.forEach(r => seen.add(r.id)); first = false;
-  $("#empty").style.display = shown.length ? "none" : "block";
+  scores.forEach(r => seen.add(r.id));
+  // a new leader: a short crown pop and one line at the top
+  const top = shown[0] ? key(shown[0].name) : null;
+  if (top && top !== leader) {
+    if (leader !== null && !first) { $("#board li")?.classList.add("lead"); toast(`${icon("trophy")}<span>${esc(shown[0].name)} takes the lead!</span>`); }
+    leader = top;
+  }
+  $("#empty").style.display = shown.length || playing.length ? "none" : "block";
   $("#unhide").hidden = !hidden.size; $("#unhideTxt").textContent = `Show hidden (${hidden.size})`;
+
+  // now playing
+  $("#playing").hidden = !playing.length; $("#playN").textContent = playing.length ? `· ${playing.length}` : "";
+  const MAX = 18, tick = Math.floor(now / 8000);   // the line changes every few seconds, not every poll
+  // update the chips in place (re-drawing them every poll would restart their little animations)
+  const box = $("#chips"), want = new Set(playing.slice(0, MAX).map(([pid]) => pid));
+  [...box.children].forEach(el => { if (!want.has(el.dataset.pid)) el.remove(); });
+  playing.slice(0, MAX).forEach(([pid, j]) => {
+    const st = Math.min(j.step, 5), [ic, lines] = STATUS[st], line = lines[(hash(pid) + tick) % lines.length];
+    let el = box.querySelector(`[data-pid="${pid}"]`);
+    if (!el) { el = document.createElement("div"); el.dataset.pid = pid; el.innerHTML = `<span class="ic"></span><b></b><span class="st"></span>`; if (!first || fresh.has(pid)) el.classList.add("join"); box.appendChild(el); }
+    if (el.dataset.st !== String(st)) { el.className = `chip s${st}${el.classList.contains("join") ? " join" : ""}`; el.querySelector(".ic").innerHTML = icon(ic); el.dataset.st = st; }
+    el.querySelector("b").textContent = j.name; el.querySelector(".st").textContent = line;
+  });
+  let more = box.querySelector(".more"); if (more) more.remove();
+  if (playing.length > MAX) { more = document.createElement("div"); more.className = "chip more"; more.textContent = `+${playing.length - MAX} more`; box.appendChild(more); }
+  first = false;
+  if (!$("#reveal").hidden) reveal();   // keep the results live while they're open
 }
+
+// ---------- room results: this room vs. US adults (from the survey CSV). Honest about size: a room is not a survey
+let lastSig = "";
+function reveal() {
+  const all = bestPerName().filter(r => !hidden.has(key(r.name))), n = all.length;
+  const avg = (rs, f) => rs.length ? rs.reduce((a, r) => a + f(r), 0) / rs.length : null;
+  const sp = all.filter(r => r.of_total), spot = avg(sp, r => 100 * r.spotted / r.of_total);
+  const gs = all.filter(r => r.guess != null), guess = avg(gs, r => r.guess);
+  const fs = all.filter(r => r.feel), conc = fs.length ? 100 * fs.filter(r => /concerned/.test(r.feel)).length / fs.length : null;
+  const ss = all.filter(r => r.shape), shape = ss.length ? 100 * ss.filter(r => r.shape === "can_shape").length / ss.length : null;
+  const R = v => Math.round(v);
+  const bar = (label, v, c) => `<div class="bar"><span>${label}</span><i style="--w:${Math.max(0, Math.min(100, v))}%;${c ? `--c:${c}` : ""}"></i><b>${R(v)}</b></div>`;
+  const card = (d, lb, big, bars) => `<div class="rv" style="--d:${d}s"><p class="lb">${lb}</p><div class="big">${big}</div><div class="bars">${bars}</div></div>`;
+  const cards = [];
+  if (spot != null) cards.push(card(0, "This room spotted the fakes", `${R(spot)}<small>%</small>`,
+    `<p class="lb" style="margin:0">Telling real from fake is hard. <b>${F.seen} in 100</b> US adults already see people around them struggle with it.</p>`));
+  if (guess != null) cards.push(card(.15, "You guessed, on average", `${R(guess)}<small> in 100</small>`,
+    bar("This room", guess, "var(--real)") + bar("Real answer", F.seen)));
+  if (conc != null) cards.push(card(.3, "Concerned about AI", `${R(conc)}<small> in 100</small>`,
+    bar("This room", conc, "var(--real)") + bar("US adults", F.concerned)));
+  if (shape != null) cards.push(card(.45, "“People like me can shape AI”", `${R(shape)}<small> in 100</small>`,
+    bar("This room", shape, "var(--real)") + bar("US 18–34", F.shape1834) + bar("All US adults", F.shape)));
+  const sig = JSON.stringify([n, spot, guess, conc, shape, all[0] && all[0].name, all[0] && all[0].score]);
+  if (sig === lastSig) return; lastSig = sig;   // only redraw when something changed, so the cards don't replay every poll
+  $("#revKick").textContent = `Room ${room.toUpperCase()} · ${n} player${n === 1 ? "" : "s"}`;
+  $("#winner").innerHTML = all[0] ? `${icon("trophy")}<span>${esc(all[0].name)} wins <small>· ${all[0].score.toLocaleString("en")} points</small></span>` : "";
+  $("#revGrid").innerHTML = cards.join("") || `<div class="empty">No finished rounds yet.</div>`;
+  $("#revNote").textContent = `This room is ${n} player${n === 1 ? "" : "s"}, not a representative survey. US numbers: Americans on AI (Athena Insights / NORC), ${F.dates}, n = ${F.n.toLocaleString("en")}.`;
+}
+function openReveal() { if (!$("#reveal").hidden) return; $("#reveal").hidden = false; lastSig = ""; reveal(); $("#revClose").focus(); }
+function closeReveal() { $("#reveal").hidden = true; $("#resBtn").focus(); }
+$("#resBtn").onclick = openReveal; $("#revClose").onclick = closeReveal;
 $("#board").addEventListener("click", e => {
   const li = e.target.closest("li"); if (!li) return;
   hidden.add(li.dataset.k); localStorage.setItem(hiddenKey(), JSON.stringify([...hidden])); poll();
@@ -166,14 +335,19 @@ $("#clearForm").addEventListener("submit", async e => {
     if (r.status === 400 || r.status === 401 || r.status === 403) { $("#clearErr").textContent = "Wrong PIN."; return; }
     if (!r.ok) throw new Error(r.status);
     const n = await r.json();
-    hidden.clear(); localStorage.removeItem(hiddenKey()); seen = new Set(); first = true;
+    hidden.clear(); localStorage.removeItem(hiddenKey()); seen = new Set(); first = true; joined = new Map(); leader = null; $("#chips").innerHTML = "";
     $("#clearDlg").close(); await poll(); $("#liveTxt").textContent = `Cleared ${n} score${n === 1 ? "" : "s"}`;
   } catch { $("#clearErr").textContent = "No connection. Try again."; }
   finally { go.disabled = false; }
 });
 const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 $("#full").onclick = full;
-addEventListener("keydown", e => { if ((e.key === "f" || e.key === "F") && e.target.tagName !== "INPUT" && !$("#clearDlg").open) full(); });
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || $("#clearDlg").open) return;
+  if (e.key === "f" || e.key === "F") full();
+  else if (e.key === "r" || e.key === "R") $("#reveal").hidden ? openReveal() : closeReveal();
+  else if (e.key === "Escape" && !$("#reveal").hidden) closeReveal();
+});
 setRoom(room);
 setInterval(poll, 3000);
 </script>
