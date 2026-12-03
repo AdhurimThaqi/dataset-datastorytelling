@@ -121,6 +121,9 @@ section.on{display:flex;animation:in .35s ease}
 .note b{display:block;margin-bottom:2px}
 #boardClear.sure{background:var(--bad);border-color:var(--bad);color:#fff}
 .boardbar{display:flex;justify-content:flex-end;gap:8px}
+.bview{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--panel2);margin-bottom:8px}
+.bview button{min-height:34px;border:0;border-radius:999px;background:transparent;font-size:13px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bview button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
 .refresh{min-height:34px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2)}
 .refresh .ri{display:inline-block}.refresh.spin .ri{animation:spin .6s ease}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -652,9 +655,10 @@ th,td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:right}th:fi
     <div id="notes" style="display:flex;flex-direction:column;gap:10px"></div>
   </div>
   <div class="pane" id="pane-board" role="tabpanel">
+    <div class="bview" id="bview" hidden role="group" aria-label="Which leaderboard"><button data-v="room" aria-pressed="true">{{i:users i-sm}} <span id="bviewRoom">Room</span></button><button data-v="device" aria-pressed="false">This phone</button></div>
     <div class="boardbar"><button class="ghost refresh" id="boardRefresh" aria-label="Refresh the leaderboard"><span class="ri">{{i:refresh-cw i-sm}}</span> Refresh</button><button class="ghost refresh" id="boardClear" aria-label="Clear the leaderboard on this device">{{i:x i-sm}} <span>Clear</span></button></div>
     <ol class="board" id="board"></ol>
-    <div class="empty" id="boardEmpty"><b>{{i:trophy i-lg}}</b>No scores yet. Be the first.</div>
+    <div class="empty" id="boardEmpty"><b>{{i:trophy i-lg}}</b><span id="boardEmptyTxt">No scores yet. Be the first.</span></div>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -1269,7 +1273,30 @@ function end() {
   if (pos === 1 && board.length > 1) { toast("New high score on this device!"); confetti(120); }
   else if (pos <= 3) confetti(70);
 }
+// in a live room the Board tab shows the room's leaderboard (the same as the projector); "This phone" shows this device's list
+let boardView = ROOM ? "room" : "device", roomTop = null;
+const nkey = n => (n || "").trim().toLowerCase();
+async function loadRoomBoard() {
+  try {
+    const rows = await roomApi(`room_scores?room=eq.${ROOM}&select=name,score,spotted,of_total&order=score.desc&limit=500`);
+    const best = new Map(); rows.forEach(r => { const k = nkey(r.name); if (!best.has(k) || best.get(k).score < r.score) best.set(k, r); });
+    roomTop = [...best.values()].sort((a, b) => b.score - a.score).slice(0, 10);
+  } catch { if (!roomTop) roomTop = []; }
+  if (boardView === "room") renderBoard();
+}
 function renderBoard() {
+  $("#bview").hidden = !ROOM; $("#bviewRoom").textContent = ROOM ? `Room ${ROOM.toUpperCase()}` : "";
+  $$("#bview button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === boardView));
+  $("#boardClear").hidden = !!ROOM && boardView === "room";   // only the host can clear a room (on the projector page)
+  if (ROOM && boardView === "room") {
+    const list = roomTop || [];
+    $("#board").innerHTML = list.map(r => { const me = nkey(r.name) === nkey(S.name); return `<li class="${me ? "me" : ""}"><span>${esc(r.name)}${me ? " (you)" : ""}<span class="sub">${r.spotted != null && r.of_total ? `${r.spotted}/${r.of_total} spotted · ` : ""}room ${esc(ROOM.toUpperCase())}</span></span><span class="pts">${r.score.toLocaleString("en")}</span></li>`; }).join("");
+    $("#boardEmptyTxt").textContent = roomTop ? "No scores in this room yet." : "Loading the room…";
+    $("#boardEmpty").style.display = list.length ? "none" : "block";
+    if (!roomTop) loadRoomBoard();
+    return;
+  }
+  $("#boardEmptyTxt").textContent = "No scores yet. Be the first.";
   const board = store.get(BOARD_KEY, []).slice(0, 10).map(b => ({ ...b, vs: vs && b.friend && b.name === vs.name && b.score === vs.score }));
   $("#board").innerHTML = board.map(b => `<li class="${b.id && b.id === S.myId ? "me" : ""} ${b.vs ? "vs" : ""}"><span>${esc(b.name)}${b.id && b.id === S.myId ? " (you)" : ""}${b.friend ? ` <span title="Via challenge link">${I("link", "i-sm")}</span>` : ""}<span class="sub">${b.vs ? "score to beat" : b.friend ? `via challenge link · ${b.date}` : `${b.right}/${b.of || 10} spotted · ${b.date}`}</span></span><span class="pts">${b.score.toLocaleString("en")}</span></li>`).join("");
   $("#boardEmpty").style.display = board.length ? "none" : "block";
@@ -1335,8 +1362,12 @@ $("#copyBtn").onclick = async () => {
 };
 $("#boardBtn").onclick = e => { tab("board"); openSheet(e.currentTarget); };
 // refresh: read the leaderboard again (e.g. after a game or a challenge link in another tab)
+$$("#bview button").forEach(b => b.onclick = () => { boardView = b.dataset.v; renderBoard(); if (boardView === "room") loadRoomBoard(); });
+// the room list stays live while the Board tab is open
+if (ROOM) setInterval(() => { if (boardView === "room" && $("#pane-board").classList.contains("on") && $("#pane-board").offsetParent) loadRoomBoard(); }, 5000);
 $("#boardRefresh").onclick = () => {
-  renderBoard(); const b = $("#boardRefresh");
+  if (ROOM && boardView === "room") loadRoomBoard(); else renderBoard();
+  const b = $("#boardRefresh");
   if (!reduce) { b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin"); }
   toast("Leaderboard updated");
 };

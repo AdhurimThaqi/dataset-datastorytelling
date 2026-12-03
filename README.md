@@ -72,7 +72,9 @@ room are your player name and score sent to the room screen (the start screen sa
 - **Field notes:** every answer adds a clue (how to spot AI) or a fact (a survey number) to your notebook, so you learn
   while you play.
 - **Leaderboard:** the top 10 on the device, good for passing one phone around in class. **Clear** (tap twice: the first tap
-  turns it red, *"Tap again to clear"*) empties it on that device.
+  turns it red, *"Tap again to clear"*) empties it on that device. **In a live room** the Board tab shows the **room's
+  leaderboard** instead (the same as the projector, updated every 5 seconds while it's open, you marked), with a switch to
+  **This phone**. Only the host can clear a room, on the projector page.
 - **Challenge a friend:** the link gives them the same pictures and questions, with your score to beat and a live race bar.
   At the end they see **who won, level by level**, and can send a **reply link** back (rematch on the same pictures).
   Scores that reach you by link go on your leaderboard, marked 🔗. On a phone, **Share** opens the share sheet (WhatsApp,
