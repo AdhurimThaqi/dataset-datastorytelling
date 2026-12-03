@@ -54,7 +54,7 @@ At the end: your **final score and rank**, your **badges**, the **key message**,
 - **Field notes:** every answer adds a clue (how to spot AI) or a fact (a survey number) to your notebook, so you learn
   while you play.
 - **Leaderboard:** the top 10 on the device, good for passing one phone around in class.
-- **Challenge a friend:** the link gives them the same pictures and questions, with your score to beat and a live race bar.
+- **Challenge a friend:** the link gives them the same pictures and questions, with your score to beat and a live race bar. The card sits right under your final score, in the game's teal and violet, so it's easy to find (final feedback, 03.12).
   At the end they see **who won, level by level**, and can send a **reply link** back (rematch on the same pictures).
   Scores that reach you by link go on your leaderboard, marked 🔗. There's no server: the link itself carries the name and the points.
 

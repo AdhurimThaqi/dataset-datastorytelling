@@ -346,6 +346,14 @@ input[type=range]{width:100%;accent-color:var(--ai);height:36px}
 .vsus .us small{display:block;font:500 11px/1.3 system-ui;color:var(--muted)}
 .learned{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .learned li{background:var(--panel2);border-radius:14px;padding:12px 14px;font-size:14px}
+/* challenge a friend: right under the score, in the game's two colours so it can't be missed */
+.challenge{display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--real) 13%,var(--panel)),color-mix(in srgb,var(--ai) 17%,var(--panel)));
+  border:1.5px solid color-mix(in srgb,var(--ai) 45%,var(--line));box-shadow:0 10px 30px var(--glow)}
+.chead{display:flex;gap:12px;align-items:center}
+.cic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--real),var(--ai))}
+.ctitle{font:700 20px/1.2 var(--display)}
+.csub{font-size:14px;color:var(--ink2);margin-top:2px}
+.challenge .primary{background:linear-gradient(90deg,var(--real),var(--ai));border-color:transparent;color:#fff;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .share{display:flex;gap:8px}.share input{flex:1;min-width:0;font:13px ui-monospace,monospace;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
 .earned{display:flex;flex-wrap:wrap;gap:6px}
 .earned span{padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--gold) 18%,var(--panel2));font-size:14px;font-weight:600}
@@ -595,16 +603,17 @@ th,td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:right}th:fi
       <div class="endtop"><div class="trophy" id="trophy" aria-hidden="true"></div>
         <div><p class="kicker">Final score · <span id="endRank"></span></p><p class="endscore" id="endScore">0</p><p class="small" id="endSub"></p></div></div>
       <div class="earned" id="earned"></div>
+      <div class="card challenge" id="shareCard">
+        <div class="chead"><span class="cic" aria-hidden="true"><svg class="i i-md" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /></svg></span>
+          <div><p class="ctitle" id="shareKick">Challenge a friend</p><p class="csub" id="shareSub">Same pictures, your score to beat.</p></div></div>
+        <ul class="vsus h2h" id="h2h" hidden></ul>
+        <div class="share"><input id="shareUrl" readonly aria-label="Challenge link"><button class="primary" id="shareBtn" hidden>Share</button><button class="primary" id="copyBtn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg><span>Copy link</span></button></div>
+      </div>
       <div><p class="kicker" style="margin-bottom:8px">What you learned</p><ul class="learned" id="learned"></ul></div>
       <div class="card roomcard" id="roomCard" hidden aria-live="polite">
         <p class="kicker" id="roomKick">Room</p>
         <p class="roommsg" id="roomMsg">Sending your score to the big screen…</p>
         <button class="ghost" id="roomRetry" hidden>Try again</button>
-      </div>
-      <div class="card" id="shareCard" style="display:flex;flex-direction:column;gap:10px">
-        <p class="kicker" id="shareKick">Challenge a friend</p>
-        <ul class="vsus h2h" id="h2h" hidden></ul>
-        <div class="share"><input id="shareUrl" readonly aria-label="Challenge link"><button class="primary" id="shareBtn" hidden>Share</button><button class="primary" id="copyBtn">Copy</button></div>
       </div>
       <div class="cta"><button class="ghost" id="boardBtn">Leaderboard</button><button class="primary" id="again">Play again · new pictures</button></div>
       <details><summary>Sources and all numbers</summary><div class="tbl" id="tbl"></div><p class="source" id="srcAll"></p></details>
@@ -1292,9 +1301,11 @@ function shareCard(right, of) {
       (vs.lv ? LEVELS.map((l, i) => { const a = S.lvPts[l.id] || 0, b = vs.lv[i]; return `<li><span>${l.ic} ${l.name}</span>${cell(a, b)}${cell(b, a)}</li>`; }).join("") : "") +
       `<li class="tot"><span><b>Total</b></span>${cell(S.score, vs.score)}${cell(vs.score, S.score)}</li>`;
     $("#shareBtn").textContent = `Send to ${vs.name}`;
+    $("#shareSub").textContent = "Send the result back for a rematch on the same pictures.";
     S.shareMsg = tie ? `We tied on Real or AI? with ${fmt(S.score)} each. Decider, same pictures:` : won ? `I beat your ${fmt(vs.score)} on Real or AI? with ${fmt(S.score)}. Rematch, same pictures:` : `I got ${fmt(S.score)} vs your ${fmt(vs.score)} on Real or AI? Rematch, same pictures:`;
   } else {
     $("#shareKick").textContent = "Challenge a friend"; $("#h2h").hidden = true;
+    $("#shareSub").textContent = `Same pictures, your ${fmt(S.score)} points to beat.`;
     $("#shareBtn").textContent = "Share";
     S.shareMsg = `I spotted ${right} of ${of} fakes and scored ${fmt(S.score)} on Real or AI? Can you beat me? Same pictures:`;
   }
