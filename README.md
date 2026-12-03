@@ -3,25 +3,42 @@
 HSLU · I.BA_DAS Data Storytelling · autumn semester 2026 · solo project by Adhurim Thaqi
 **Live site:** https://adhurimthaqi.github.io/dataset-datastorytelling/
 
-## The idea
-A short interactive web game (about 4 minutes, phone first) that lets young adults in Switzerland find out
-how their own feeling about AI compares with what Americans actually think, using a real, representative survey
-instead of comment sections.
+| ▶ Play the game | 📺 Live room (projector) | 🖥 Slides |
+|---|---|---|
+| [v8.html](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html) | [live.html?room=hslu](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/live.html?room=hslu) | [slides.html](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/slides.html) · [PDF](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/Real-or-AI_final-presentation.pdf) · [PowerPoint](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/Real-or-AI_final-presentation.pptx) |
 
+## What the app does
+**"Real or AI?"** is a four-minute web game for your phone or laptop. It turns a real US survey about AI into something
+you experience yourself:
+
+1. **You get fooled first.** You look at photos of Swiss mountain valleys and short travel texts and decide: real or made by AI?
+   Most people get some wrong, especially in hard mode.
+2. **Then you see the number.** You guess how many Americans already see people around them struggle to tell real from fake.
+   The answer is **57 in 100**.
+3. **Then you compare yourself.** You answer the survey's own questions (how do you feel about AI, can it still be shaped?)
+   and see how US adults answered.
+4. **At the end** you get your score, badges, what you learned, and a link to **challenge a friend** on the same pictures.
+
+For the presentation there is also a **live room**: the audience scans a QR code, everyone plays the same round on their
+own phone, and the scores appear on a **live leaderboard** on the projector.
+
+The point: being fooled by AI isn't a personal weakness. Most Americans already see it around them, and the game lets you
+feel that first and then shows you the number.
+
+## The project
 - **Data:** *Americans on AI* (Athena Insights, fieldwork by NORC), a survey of about 1,000–2,400 US adults every two weeks.
   We use the latest wave (10–14 Sep 2026, n = 1,083); the June pilot is excluded because it used a different method.
 - **Client / audience for the final presentation:** Interactive Things (Zurich), who build the official platform for this data.
 - **Target group:** students and young professionals (20–35) who use AI regularly but haven't made up their minds about it.
 - **Key message:** *Most Americans are worried about AI, and most think it's coming anyway. Younger adults are more likely
   than older adults to think it can still be shaped.*
+- **Why a game (from the interviews):** all three interviewees told a real-vs-fake story, so the hook is a shared experience.
+  Nobody reads surveys; opinions come from Reddit, comments and polls. *"The challenge is knowing whether the people commenting
+  represent the wider population or just a very vocal group."* (interview 2). A representative survey answers exactly that.
 
-### Direction A — "Real or AI?" (the one we build)
-The idea in one line: **first you find out yourself how hard it is to tell real from fake, then you find out that most Americans
-already see this around them, and what they think about AI.** The experience on your own screen makes the survey number personal.
-
-## How the prototype works (v8)
-**▶ Play it:** https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html
-(works on a phone and a laptop; about 4 minutes. Normal play sends nothing anywhere: scores stay on your device. Only in a live room, see below, are your player name and score sent to the room screen.)
+## How the game works (v8)
+Works on a phone and a laptop, about 4 minutes. Normal play sends nothing anywhere: scores stay on your device. Only in a live
+room are your player name and score sent to the room screen (the start screen says so).
 
 ### The 5 levels
 | # | Level | What you do | What you learn |
@@ -32,14 +49,14 @@ already see this around them, and what they think about AI.** The experience on 
 | 4 | ⚡ **True or false** | 3 quick claims about AI risks and families. Some use the real number, some a wrong one. 8 seconds each. | The real numbers, for example how many say AI is making families' job security worse. |
 | 5 | 🫵 **Your turn** | Answer the survey's own two questions, then guess how America answered. | **2 in 3** are concerned; **2 in 3** say AI is coming anyway; younger adults (18–34) are more likely than 65+ to think it can still be shaped. |
 
-At the end: your **final score and rank**, your **badges**, the **key message**, a "**What you learned**" summary, the
-**leaderboard**, and a **challenge link** for a friend (after playing someone's link: a head-to-head per level and a reply link).
-
 ### How you play
 - **Answer:** tap or click **AI** or **REAL**, swipe (left = AI, right = real), or press **←** / **→** on a keyboard.
+- **Level screens:** each level starts with a short screen (what you do, how to answer). It stays for 2 seconds so you can read it,
+  then counts down 3-2-1. **I'm ready** skips it.
 - **No "Next" button and no scrolling:** after each answer the result slides over the picture (right or wrong, who made it,
-  *how to tell*, the photographer and licence), then the game moves on by itself. Tap or press **Space** to skip,
-  or **Keep open** to read it calmly.
+  *how to tell*, the photographer and licence), and a timer bar runs before the game moves on by itself.
+  A small **"Tap to skip"** hint with a tapping hand sits above the bar (*"Click or press Space to skip"* on a laptop).
+  **Pause** keeps the result open; then **Next →** goes on.
 - **Fits a phone:** every playing screen fits without scrolling at real phone heights (checked at 375×553, 390×664, 393×740,
   412×780, i.e. with the browser bars). On *The number*, the dots and your guess sit side by side and the exact survey question
   opens with a tap. The two result screens can be longer than a phone, but **Next** stays pinned at the bottom.
@@ -53,19 +70,24 @@ At the end: your **final score and rank**, your **badges**, the **key message**,
 - **Rank:** from *Doom-scroller* to *AI whisperer*.
 - **Field notes:** every answer adds a clue (how to spot AI) or a fact (a survey number) to your notebook, so you learn
   while you play.
-- **Leaderboard:** the top 10 on the device, good for passing one phone around in class.
-- **Challenge a friend:** the link gives them the same pictures and questions, with your score to beat and a live race bar. The card sits right under your final score, in the game's teal and violet, so it's easy to find (final feedback, 03.12).
+- **Leaderboard:** the top 10 on the device, good for passing one phone around in class. **Clear** (tap twice: the first tap
+  turns it red, *"Tap again to clear"*) empties it on that device.
+- **Challenge a friend:** the link gives them the same pictures and questions, with your score to beat and a live race bar.
   At the end they see **who won, level by level**, and can send a **reply link** back (rematch on the same pictures).
-  Scores that reach you by link go on your leaderboard, marked 🔗. There's no server: the link itself carries the name and the points.
+  Scores that reach you by link go on your leaderboard, marked 🔗. On a phone, **Share** opens the share sheet (WhatsApp,
+  Messages …); **Copy link** works everywhere. There's no server: the link itself carries the name and the points.
+  The card sits right under your final score, in the game's teal and violet, and it also shows after a live-room round.
 
-### The screen
+### The screens
 - **Start screen:** the title, one sentence (*"First, spot the AI fakes among real photos and texts of Swiss valleys. Then guess what US
   adults think about AI and see how your guesses compare."*), a preview of four pictures, your player name (with a dice button for
-  a random name) and **Start the game**. No score, levels or badges yet; the header button opens only the leaderboard.
+  a random name) and **Start the game**. Opened from a challenge link, a yellow banner says who challenges you and the score to beat.
 - **While you play, only the challenge:** a minimal top bar (level, points, **☰ Progress**). No side panels.
 - **☰ Progress** opens one drawer with three tabs: **You** (score, streak, levels, badges), **Notes**, **Board** (leaderboard).
   It opens only on a click, tap or key: a side drawer on a laptop, a bottom sheet on a phone. It closes with ✕, a click outside or Esc.
-- **End screen:** the survey findings come first (key message and three big numbers), then you vs. US adults, then your score.
+- **End screen, top to bottom:** your **final score** and rank → **badges** → your **place in the room** (live room only) →
+  **Challenge a friend** → the survey's **key message** with three big numbers → **you vs. US adults** → **what you learned** →
+  Leaderboard / Play again → sources and all numbers.
 - Light and dark mode follow the device setting. Sound: three soft cues only (right, wrong, the end), no toggle.
 - **One icon family:** [Lucide](https://lucide.dev) outline icons (ISC licence), 16–20 px, inlined from `icons.json`, so the page works offline.
   No emoji in the interface. Icon-only buttons have a tooltip and a screen-reader label. Right/wrong is shown by an icon and a word
@@ -89,42 +111,118 @@ At the end: your **final score and rank**, your **badges**, the **key message**,
 - **True or false:** after the answer, the real number is always shown.
 - **Not Swiss opinions:** these are US adults (latest wave, 10–14 Sep 2026, n = 1,083), and the game says so.
 
-### Live round for the presentation: "scan the QR code and let's play together"
-1. On the projector, open **https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/live.html?room=hslu** (any room code works, e.g. `?room=it-final`). Press **F** for fullscreen.
-2. The audience scans the QR code (on the projector page, or on your slide: `exercises/W47_sprint3/qr/slide-hslu.png`, or just the code
-   `qr/qr-hslu.png` / `.svg`; for another room run `python make_qr.py <room>`). It opens the game in that room (`v8.html?room=…`), so **everyone plays the same round**.
-3. The start screen says clearly that the player name and score will appear on the big screen. At the end, each phone shows
-   *"You're #3 of 18 in the room"*, and the projector shows the **live top 10** (best round per name) and the number of players.
-4. Rude name? **Click it on the projector** to hide it there ("Show hidden" brings it back).
-5. **Fresh start:** use a new room code (e.g. one per session). Old rooms stay in the database but never show up.
+## The live room: "scan the QR code and let's play together"
+- **Projector:** `live.html?room=hslu` shows a big QR code, the **live top 10** (best round per name, updates every 3 s) and the
+  number of players. **F** = fullscreen. Any room code works (`?room=it-final`); type a new one in the Room field.
+- **Phones:** the QR code opens `v8.html?room=hslu`. The round comes from the room code, so **everyone plays the same pictures,
+  texts and claims**. At the end each phone shows *"You're #3 of 18 in the room"* (with *Try again* if the connection fails;
+  the score stays on the phone).
+- **Rude name?** Click it on the projector to hide it there ("Show hidden" brings it back).
+- **Clear room:** the button next to fullscreen asks for the **host PIN** and deletes every score in that room, so you start
+  with an empty board. The PIN is not in this repo; ask Adhurim.
+- **QR codes for slides:** `exercises/W47_sprint3/qr/slide-hslu.png`, or just the code `qr/qr-hslu.png` / `.svg`;
+  for another room run `python make_qr.py <room>`.
 
 How it works: a small Supabase project (`real-or-ai-live`, region Zurich) with one table, `room_scores`. It holds only the room code,
 player name, score and "x of 8 spotted". The page uses the public publishable key (`room.json`). Row-level security allows
-**adding and reading only**, nobody can change or delete scores through the API, and the database rejects impossible values
-(score 0–5000, names up to 18 characters). If the connection fails, the phone shows *Try again* and the score stays on the phone.
-The GitHub repo does **not** need to be connected to Supabase.
+**adding and reading only**, and the database rejects impossible values (score 0–5000, names up to 18 characters).
+Deleting is only possible through the database function `clear_room(room, pin)`, which checks the host PIN (only its SHA-256
+hash is stored, in a schema the public API can't reach) and waits 1 second after a wrong PIN. The GitHub repo does **not** need
+to be connected to Supabase.
 
-To delete a room's scores after the talk, run this in the Supabase SQL editor: `delete from room_scores where room = 'hslu';`
+**Keep it awake:** free Supabase projects pause after about 7 days without traffic (a warning came on 03.12). One round in a room
+(`v8.html?room=hslu`) resets the clock; normal play doesn't touch the database. If it does pause, press *Restore* in the Supabase
+dashboard (a few minutes; data is kept for 90 days).
 
-### Final presentation (17.12.2026)
+## Final presentation · 17.12.2026 · Interactive Things
 Everything is in **`Final-presentation/`**, built on my own slide template (`Adhurim Thaqi — School Template.pptx`, Syne + Outfit):
-- **`slides.html`**: [open it](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/slides.html). Arrow keys or Space, **F** fullscreen,
-  **N** speaker notes; slide 2 links straight to the live room. Each slide builds in, and the chart bars grow.
+- **`slides.html`**: [open it](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/slides.html). Arrow keys or Space,
+  **F** fullscreen, **N** speaker notes; slide 12 has a button to the live room. Each slide builds in, and the chart bars grow.
 - **`Real-or-AI_final-presentation.pptx`**: the same 13 slides with speaker notes, fade transitions and build-in animations
   (they run by themselves, no extra clicks). The fonts are embedded.
 - **`Real-or-AI_final-presentation.pdf`**: backup without animations.
 - Rebuild the PowerPoint and PDF with `python Final-presentation/build_deck.py path/to/template.pptx` (needs PowerPoint for the PDF).
 
-Order of the talk (about 7 minutes plus the live round): scan and play → why (interviews) → 57 in 100 → the game →
-what it looks like → key message → by age → what testing changed → honesty → conclusion.
+### The plan: present first, then play together
+The talk explains the project first; the live game comes at the end as a relaxed finale, with questions while the scores come in.
+The audience already knows the 57 by then, which is fine: Interactive Things know this data, and the picture and text levels
+are still fresh ("you know the 57 now, let's see if you remember it").
 
-### How it's built
+| # | Slide | Time | What to say |
+|---|---|---|---|
+| 1 | Cover: *Real or AI?* | 0:20 | Who I am; the project turns the survey into a short game; you'll play it at the end. |
+| 2 | Why: *Nobody reads surveys* | 0:40 | Three interviews, all had a real-vs-fake story; opinions come from comment sections. |
+| 3 | The data: *57 in 100 already see it* | 0:40 | Americans on AI, NORC, latest wave n = 1,083; only 2 in 100 don't expect it. |
+| 4 | The game: *Play first, then see the data* | 0:50 | The 5 levels, from the hook to your own answers. |
+| 5 | What it looks like | 0:30 | Phone screenshots: fooled by a real photo; your guess against the real 57. |
+| 6 | Key message | 0:40 | 69 concerned, 68 say it's coming anyway, 17 think it can be shaped. |
+| 7 | By age | 0:40 | 18–34: 27 in 100 think it can still be shaped; 65+: 8. Small groups, so checked against the margin of error. |
+| 8 | What testing changed | 0:50 | Eight versions since October; the changes that came from tests and reviews. |
+| 9 | Honesty | 0:30 | No hand-typed numbers: 149 checks, 0 mismatches; "too close to call". |
+| 10 | Conclusion | 0:20 | Being fooled isn't a weakness; feel it first, then see the number. |
+| 11 | References | 0:10 | Sources (just show it). |
+| 12 | **Your turn: Scan and play** | ~4:00 | Switch to the live room, everyone scans and plays; take questions while the scores come in. |
+| 13 | Thank you · questions | rest | Show the top 10, congratulate the winner, then discussion. |
+
+About 6 minutes of talk, then about 4 minutes of playing, then questions.
+
+**Before the day**
+- [ ] Play one round in the room (`v8.html?room=hslu`) around **10.12** and again on **16.12**, so Supabase stays awake.
+- [ ] Rehearse once with the projector page and a phone; check the QR code scans from the back of the room.
+- [ ] Write the short rationale (max. 2 pages).
+
+**On the day**
+1. Open `slides.html` (or the PowerPoint) and, in a second tab, `live.html?room=hslu`.
+2. In the live tab press **Clear room** and enter the host PIN, so the board is empty. Check the dot says *Live*.
+3. Give the talk (slides 1–11).
+4. Slide 12: switch to the live tab, press **F**. Give about four minutes; answer questions while people play.
+5. Show the top 10, congratulate the winner, go to slide 13 for questions.
+
+**If something goes wrong**
+- **Wi-Fi or QR code fails:** read out the short link from the projector page, or play one round yourself on your phone with
+  screen mirroring.
+- **Live board says "Reconnecting…":** the project may be paused; restore it in the Supabase dashboard, or skip the room and let people
+  play the normal game (`v8.html`) on their own phones.
+- **No laptop / browser problem:** the PDF has every slide.
+
+## Where we are
+*Last updated 03.12.2026: final feedback was positive. The one requested change (make "Challenge a friend" easy to find) is done
+and tested on a phone. Slides are ready; the talk now ends with the live game. Still open: the short rationale.*
+
+| Week | Milestone | Status |
+|---|---|---|
+| W41 · 08.10 | User research, rebriefing, concept | ✅ [Milestone 1 page](https://adhurimthaqi.github.io/dataset-datastorytelling/w41.html) |
+| W43 · 22.10 | At least three designs, sketched by hand; first prototype of the hook (v1–v3) | ✅ [Milestone 2 page](https://adhurimthaqi.github.io/dataset-datastorytelling/w43.html) |
+| W44 · 29.10 | Implementation plan, sprint plan, design references; test results (3 testers); v4 with a random picture pool | ✅ [Plan (PDF)](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W44_plan/documentation/01_implementation-plan.pdf) · [v4](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W43_prototyping/prototype/v4.html) |
+| W45 · 05.11 | Sprint 1: all six steps in one file (v5); mentoring (Alain) → v6 with AI hints and a text round | ✅ [v5](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W45_sprint1/v5.html) · [v6](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W46_sprint2/v6.html) |
+| W46 · 12.11 | Mentoring 2 (Alain) → v7: the full game (game layout, 7 levels, harder AI pictures, the data as games, leaderboard and challenge link) | ✅ [v7](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v7.html) |
+| W47 · 19.11 | Coaching → v8: 5 levels instead of 7 ("more or fewer" removed, one picture level that gets harder), tap/click on the answer buttons, challenge link with a head-to-head and reply | ✅ [v8](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html) |
+| W48 · 26.11 | Phone test (every screen fits), fewer helper texts, one icon family, live audience room with QR code | ✅ [live room](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/live.html?room=hslu) |
+| W49 · 03.12 | Final feedback (positive): "Challenge a friend" moved under the score with its own colour, also shown in rooms; end screen starts with the score; "Tap to skip" hint; clear buttons for both leaderboards | ✅ |
+| W51 · 17.12 | Interactive prototype + short rationale (max. 2 pages), presented to Interactive Things | 🟡 slides ready: [`Final-presentation/`](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/slides.html); rationale still to write |
+
+### Feedback and what we changed
+| Feedback | What we did |
+|---|---|
+| Add a timer or onboarding so players can prepare | Each level starts with a short screen (2 s to read, then 3-2-1); the result after each answer has a timer bar and a "Tap to skip" hint |
+| Too dense, too much text | Helper texts removed around the game; level screens cut to three short lines |
+| Make it fit on a phone | Every playing screen fits at four real phone heights; result screens keep **Next** pinned at the bottom |
+| "More or fewer": unclear which number is fewer | Level removed (7 → 5 levels) |
+| Add clicking, not only dragging | Tap or click AI / REAL, plus swipe and arrow keys |
+| prompts.md doesn't need to be on the web page | Removed from the game; the prompts are in the research appendix PDF |
+| Final feedback (03.12): "Challenge a friend" is hard to find | Moved right under the final score, teal-to-violet card with an icon and gradient buttons; also shown in a live room |
+
+**W43 lesson (Gordan Savičić):** a prototype tests *one* aspect of the data with *one* interaction. Build it as one HTML file
+with an LLM: interaction first, one change per prompt, save versions (`v1.html`, `v2.html` …), and check every number
+against the source. Then watch a stranger use it for three minutes and ask "What did you take away?".
+
+## How it's built
 - **One HTML file** with no framework. It's generated: `template.html` + the survey CSV + `pool.json` + `alt.json` + `icons.json` + `room.json` → `build.py` → `v8.html`
   (and `live_template.html` → `live.html`, the projector page; QR codes with the vendored `vendor/qrcode.js`, MIT).
-- **Rebuild:** run `python exercises/W47_sprint3/build.py`, then check it with `python check.py`.
+- **Rebuild:** run `python exercises/W47_sprint3/build.py`, then check it with `python exercises/W47_sprint3/check.py`.
 - **Pictures:** `prepare_images.py` downloads and prepares them.
 - **Review shortcuts:** `?step=pics`, `?step=text`, `?step=boss`, `?step=tf`, `?step=end` … jump to a level; `?theme=dark` and `?limit=8`
-  (seconds per picture) also work.
+  (seconds per picture) also work. Shortcuts never save a score or send one to a room.
 - **More detail:** `exercises/W47_sprint3/README.md`; all prompts in `exercises/W43_prototyping/prototype/prompts.md`.
 - **Earlier versions:**
   - v1–v4: the hook only
@@ -136,30 +234,6 @@ what it looks like → key message → by age → what testing changed → hones
 Alternatives sketched for Milestone 2: **B "Stand where you feel"** (exhibition: visitors stand on a floor scale and a crowd of
 dots forms around them) and **C "Dinner table"** (branched animatic: age groups talk at a table, the viewer picks a seat).
 
-### Why it works (from the interviews)
-- All three interviewees told a real-vs-fake story → the hook is a shared experience.
-- Nobody reads surveys; opinions come from Reddit, comments and polls.
-- *"The challenge is knowing whether the people commenting represent the wider population or just a very vocal group."*
-  (interview 2) → a representative survey answers exactly that.
-
-## Where we are
-*Last updated 26.11.2026: prototype v8 (5 levels) is built; test it on a real phone next.*
-
-| Week | Milestone | Status |
-|---|---|---|
-| W41 · 08.10 | User research, rebriefing, concept | ✅ [Milestone 1 page](https://adhurimthaqi.github.io/dataset-datastorytelling/w41.html) |
-| W43 · 22.10 | At least three designs, sketched by hand; first prototype of the hook (v1–v3) | ✅ [Milestone 2 page](https://adhurimthaqi.github.io/dataset-datastorytelling/w43.html) |
-| W44 · 29.10 | Implementation plan, sprint plan, design references; test results (3 testers); v4 with a random picture pool | ✅ [Plan (PDF)](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W44_plan/documentation/01_implementation-plan.pdf) · [v4](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W43_prototyping/prototype/v4.html) |
-| W45 · 05.11 | Sprint 1: all six steps in one file (v5); mentoring (Alain) → v6 with AI hints and a text round | ✅ [v5](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W45_sprint1/v5.html) · [v6](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W46_sprint2/v6.html) |
-| W46 · 12.11 | Mentoring 2 (Alain) → v7: the full game (game layout, 7 levels, harder AI pictures, the data as games, leaderboard and challenge link) | ✅ [v7](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v7.html) |
-| W47 · 19.11 | Coaching → v8: 5 levels instead of 7 ("more or fewer" removed, one picture level that gets harder), tap/click on the answer buttons, challenge link with a head-to-head and reply | ✅ [v8](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html) |
-| W48 · 26.11 | Results of the user test; test v8 on a real phone | ⏳ next |
-| W51 · 17.12 | Interactive prototype + short rationale (max. 2 pages), presented to Interactive Things | 🟡 slides ready: [`Final-presentation/`](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/slides.html); rationale still to write |
-
-**W43 lesson (Gordan Savičić):** a prototype tests *one* aspect of the data with *one* interaction. Build it as one HTML file
-with an LLM: interaction first, one change per prompt, save versions (`v1.html`, `v2.html` …), and check every number
-against the source. Then watch a stranger use it for three minutes and ask "What did you take away?".
-
 ## The site
 | Page | What |
 |---|---|
@@ -167,7 +241,8 @@ against the source. Then watch a stranger use it for three minutes and ask "What
 | [Americans on AI](https://adhurimthaqi.github.io/dataset-datastorytelling/ai.html) | The data findings: headline numbers, trend, "find your group" |
 | [Milestone 1](https://adhurimthaqi.github.io/dataset-datastorytelling/w41.html) | Rebriefing, user survey, concept |
 | [Milestone 2](https://adhurimthaqi.github.io/dataset-datastorytelling/w43.html) | Hand sketches, directions, wireframes, comparison, AI draft |
-| [Prototype v8](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html) | The current prototype: Real or AI? as a game, then the survey data as games (5 levels, about 4 minutes) |
+| [Prototype v8](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html) | The game: Real or AI?, then the survey data as games (5 levels, about 4 minutes) |
+| [Live room](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/live.html?room=hslu) | The projector page: QR code and live leaderboard |
 | [Slide presentation](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/slides.html) | The final presentation (17.12): slides in the browser, plus [PDF](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/Real-or-AI_final-presentation.pdf) and [PowerPoint](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/Real-or-AI_final-presentation.pptx) |
 | [Exercises & process](https://adhurimthaqi.github.io/dataset-datastorytelling/exercises.html) | Process log, W38–W40 exercises, file list |
 | [Practice report](https://adhurimthaqi.github.io/dataset-datastorytelling/output/report.html) | Warm-up with four public datasets |
@@ -175,7 +250,8 @@ against the source. Then watch a stranger use it for three minutes and ask "What
 ## The repo
 | Folder / file | What |
 |---|---|
-| `exercises/` | The coursework: `W38_mapping`, `W39_data` (survey CSV, `data.json`, notebook), `W40_interviews` (3 interviews, criteria), `W41_concept`, `W43_prototyping` (directions, hand-sketch photos, AI draft, prototypes v1–v4, `prompts.md`), `W44_plan` (implementation and sprint plan), `W45_sprint1` (v5), `W46_sprint2` (v6), `W47_sprint3` (v7, v8), `process-log.md` |
+| `exercises/` | The coursework: `W38_mapping`, `W39_data` (survey CSV, `data.json`, notebook), `W40_interviews` (3 interviews, criteria), `W41_concept`, `W43_prototyping` (directions, hand-sketch photos, AI draft, prototypes v1–v4, `prompts.md`), `W44_plan` (implementation and sprint plan), `W45_sprint1` (v5), `W46_sprint2` (v6), `W47_sprint3` (v7, v8, live room), `process-log.md` |
+| `Final-presentation/` | The final slides (HTML, PowerPoint, PDF), `build_deck.py` and the slide images |
 | `solutions/` | Worked versions of W38–W41 (mappings, analysis, findings with sources) |
 | `ai.html`, `w41.html`, `w43.html`, `exercises.html`, `index.html` | The site pages (rebuilt by the `build_page.py` scripts) |
 | `explore.py`, `data/`, `output/` | The warm-up practice (see below) |
@@ -192,7 +268,7 @@ Gordan Savičić and Fiona Zellweger (HSLU) · the four W38 datasets and the cou
 ## Practice: four public datasets (warm-up)
 Inspect → clean → find the story → visualise, on four real, public datasets.
 
-## Run it
+### Run it
 
 ```bash
 pip install -r requirements.txt
@@ -204,7 +280,7 @@ The terminal prints each step (size, missing values, key numbers).
 Charts land in `output/` — open **`output/report.html`** in a browser to see them all.
 Every chart has a camera icon (top-right) → export PNG for storyboards / animatics.
 
-## The datasets
+### The datasets
 
 | File | What | Rows | Story angle | Source |
 |---|---|---|---|---|
@@ -213,24 +289,8 @@ Every chart has a camera icon (top-right) → export PNG for storyboards / anima
 | `titanic.csv` | 891 passengers: class, sex, age, fare, survived | 891 | Branching animatic: each attribute = a decision node | [datasciencedojo/datasets](https://github.com/datasciencedojo/datasets) |
 | `seattle-weather.csv` | Daily temp, rain, wind, weather type, 2012–2015 | 1,461 | Cleaning & smoothing noisy time series | [vega-datasets](https://github.com/vega/vega-datasets) |
 
-## Things to try
+### Things to try
 - Change a chart title in `explore.py` — notice how the title alone changes the story.
 - In the CO2 chart, toggle **Total / Per person**: who's the "worst" emitter flips.
 - Swap `"Switzerland"` for another country in `co2()`.
 - Titanic: add `AgeGroup` to the sunburst `path=[...]` for a deeper branch.
-
-
-# Professor's feedback 
-- Questions to ask? 
-- a. "What's missing for a 6?"
-- b. "Is US survey data okay for a Swiss audience, or should I frame it differently?"
-- c. "Is ~5 minutes and 7 levels the right length?"
-
-
-# Answers 
-- It might be a good solution to add a timer onboarding or anything that lets the user prepare for the content. 
-- Dense - too much text 
-- Responsivness in the phone. Fit on screen (game interface). 
-- more or fewer - unsure what number is fewer 
-- also add clicking as well besides dragging 
-- prompt md information we dont need it to show in the web 

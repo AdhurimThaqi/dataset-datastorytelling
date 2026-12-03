@@ -151,18 +151,19 @@ txt(cover, "Text 6", "Adhurim Thaqi", width=90)
 txt(cover, "Text 7", "Alain Leclerc von Bonin · Gordan Savičić · Fiona Zellweger", left=166, width=330)
 txt(cover, "Text 8", "17.12.2026", left=508, width=80)
 notes(cover, "Hi, I'm Adhurim. My project turns the Americans on AI survey into a short game. "
-             "Before I explain anything, I'd like you to play it.")
+             "I'll show you how it works and what the data says, and at the end you can all play it together.")
 
 # 2 · scan and play (image layout + QR code)
-label_fit(s_play, "Text 0", "Play along")
+label_fit(s_play, "Text 0", "Your turn")
 txt(s_play, "Text 1", "Scan and play")
 txt(s_play, "Text 2", "Everyone in the room gets the same pictures and questions. It takes about four minutes. "
                       "At the end, your name shows up on the big screen.", height=72)
 txt(s_play, "Text 3", "Room HSLU · or open the live page: …/W47_sprint3/live.html?room=hslu", top=372, height=34)
 picture(s_play, IMG / "qr-hslu.png", "Shape 4", "QR code that opens the game in room HSLU", pad=40)
 foot(s_play, 2)
-notes(s_play, "Switch to live.html?room=hslu (press F for fullscreen) while people play. "
-              "Give it about four minutes, then show the top 10 and come back to the slides. "
+notes(s_play, "Now it's your turn. Switch to live.html?room=hslu (press F for fullscreen); if old test scores are there, "
+              "press Clear room and enter the host PIN first. Give it about four minutes and take questions while the scores come in. "
+              "You already know the 57 now, so see if you remember it. Then show the top 10, congratulate the winner, and go to the last slide. "
               "If the Wi-Fi fails: play it yourself on the phone with screen mirroring.")
 
 # 3 · why
@@ -272,7 +273,7 @@ notes(s_honest, "Because this is your data, I was careful. No hand-typed numbers
 # 11 · conclusion
 txt(s_end, "Text 2", "Being fooled by AI isn't a personal weakness. Most Americans already see it around them.")
 txt(s_end, "Text 3", "The game lets you feel it first and then shows you the number.")
-notes(s_end, "Thank you. I'd like to hear what you think, especially about how the game uses the data.")
+notes(s_end, "That's the story. Before the questions, you get to play it yourselves.")
 
 # 12 · references
 refs = ["Athena Insights & NORC at the University of Chicago. (2026). Americans on AI [Survey, wave 10–14 Sep 2026]. americanson.ai",
@@ -288,10 +289,10 @@ notes(s_refs, "Sources.")
 logo(s_thanks)
 txt(s_thanks, "Text 5", "Adhurim Thaqi", width=110)
 txt(s_thanks, "Text 6", "adhurimthaqi.github.io/dataset-datastorytelling", left=186, width=300)
-notes(s_thanks, "Questions.")
+notes(s_thanks, "Thank you. Leave the live leaderboard open on a second tab. I'd like to hear what you think, especially about how the game uses the data.")
 
 # ---------- order: drop the agenda, section divider and team slides ----------
-order = [cover, s_play, s_why, s_57, s_game, s_look, s_key, s_age, s_table, s_honest, s_end, s_refs, s_thanks]
+order = [cover, s_why, s_57, s_game, s_look, s_key, s_age, s_table, s_honest, s_end, s_refs, s_play, s_thanks]   # the live game comes at the end (17.12 plan)
 lst = prs.slides._sldIdLst
 ids = {s.slide_id: el for el in lst for s in prs.slides if s.slide_id == el.id}
 keep = [ids[s.slide_id] for s in order]
@@ -490,6 +491,10 @@ def animate(slide, is_chart=False):
         sp.insert(pos, el)
 
 
+for i, s in enumerate(order, 1):   # page numbers follow the final order
+    bottom = [sh for sh in s.shapes if sh.has_text_frame and sh.top > Pt(480)]
+    if len(bottom) >= 2 and bottom[1].text_frame.text.strip().isdigit():
+        put(bottom[1].text_frame, f"{i:02d}")
 for s in order:
     animate(s, is_chart=s in (s_57, s_age))
 

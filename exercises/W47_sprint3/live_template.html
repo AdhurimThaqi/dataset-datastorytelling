@@ -56,6 +56,14 @@ li.new{animation:flash 1.6s ease}
 .empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:22px;border:2px dashed var(--line);border-radius:18px}
 .tools{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
 .tools .sp{margin-right:auto}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:22px;max-width:380px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{font-size:22px;margin-bottom:8px}dialog p{color:var(--muted);font-size:15px;margin-bottom:12px}
+dialog label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+dialog input{font:inherit;font-size:18px;letter-spacing:.15em;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog .err{color:#dc2626;min-height:1.2em;margin:8px 0 0;font-size:14px}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+dialog .danger{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:700}
 @media (max-width:900px){.page{grid-template-columns:1fr;height:auto}.qr{max-width:340px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -80,8 +88,18 @@ li.new{animation:flash 1.6s ease}
     <div class="tools">
       <span class="sp">Click a name to hide it on this screen.</span>
       <button id="unhide" hidden>{{i:eye-off}}<span id="unhideTxt">Show hidden</span></button>
+      <button id="clear" title="Delete every score in this room (host PIN)">{{i:refresh-cw}}<span>Clear room</span></button>
       <button id="full" title="Fullscreen (F)" aria-label="Fullscreen">{{i:maximize}}</button>
     </div>
+    <dialog id="clearDlg" aria-labelledby="clearT">
+      <form method="dialog" id="clearForm">
+        <h3 id="clearT">Clear room <span id="clearRoom"></span>?</h3>
+        <p>This deletes every score in this room for good. Players' phones keep their own scores.</p>
+        <label>Host PIN <input id="pinIn" type="password" autocomplete="off" required></label>
+        <p class="err" id="clearErr" role="alert"></p>
+        <div class="row"><button value="cancel" formnovalidate>Cancel</button><button class="danger" id="clearGo" value="go">Delete all scores</button></div>
+      </form>
+    </dialog>
   </section>
 </div>
 <script>
@@ -137,9 +155,25 @@ $("#board").addEventListener("click", e => {
   hidden.add(li.dataset.k); localStorage.setItem(hiddenKey(), JSON.stringify([...hidden])); poll();
 });
 $("#unhide").onclick = () => { hidden.clear(); localStorage.removeItem(hiddenKey()); poll(); };
+// host only: delete the room's scores. The table itself can't be deleted from; the database function checks the PIN.
+$("#clear").onclick = () => { $("#clearRoom").textContent = room.toUpperCase(); $("#pinIn").value = ""; $("#clearErr").textContent = ""; $("#clearDlg").showModal(); $("#pinIn").focus(); };
+$("#clearForm").addEventListener("submit", async e => {
+  if (e.submitter?.value !== "go") return;
+  e.preventDefault(); const go = $("#clearGo"); go.disabled = true; $("#clearErr").textContent = "";
+  try {
+    const r = await fetch(`${DB.url}/rest/v1/rpc/clear_room`, { method: "POST",
+      headers: { apikey: DB.key, "Content-Type": "application/json" }, body: JSON.stringify({ p_room: room, p_pin: $("#pinIn").value.trim().toUpperCase() }) });
+    if (r.status === 400 || r.status === 401 || r.status === 403) { $("#clearErr").textContent = "Wrong PIN."; return; }
+    if (!r.ok) throw new Error(r.status);
+    const n = await r.json();
+    hidden.clear(); localStorage.removeItem(hiddenKey()); seen = new Set(); first = true;
+    $("#clearDlg").close(); await poll(); $("#liveTxt").textContent = `Cleared ${n} score${n === 1 ? "" : "s"}`;
+  } catch { $("#clearErr").textContent = "No connection. Try again."; }
+  finally { go.disabled = false; }
+});
 const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 $("#full").onclick = full;
-addEventListener("keydown", e => { if ((e.key === "f" || e.key === "F") && e.target.tagName !== "INPUT") full(); });
+addEventListener("keydown", e => { if ((e.key === "f" || e.key === "F") && e.target.tagName !== "INPUT" && !$("#clearDlg").open) full(); });
 setRoom(room);
 setInterval(poll, 3000);
 </script>
