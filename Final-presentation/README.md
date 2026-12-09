@@ -7,7 +7,7 @@
 | `Real-or-AI_final-presentation.pdf` | Backup without animations |
 | `rationale.html` / `rationale.pdf` | The short rationale (2 A4 pages) for the submission |
 | `build_deck.py` | Fills my slide template with the content and exports the PDF: `python Final-presentation/build_deck.py path/to/template.pptx` (the template isn't in the repo) |
-| `build_upload.py` | Writes `project-sheet.html` and `user-survey.html` for the ILIAS upload (printed to `ILIAS-upload/…/Project.pdf` and `User-survey.pdf`) |
+| `build_upload.py` | Writes `project-sheet.html`, `user-survey.html` and `documentation.html` for the ILIAS upload (printed to `Project.pdf`, `User-survey.pdf` and `Documentation.pdf` in `ILIAS-upload/`) |
 | `img/` | Phone screenshots of v8, the QR code for room HSLU, and the favicon (the ? logo on the cover and the last slide) |
 
 The design comes from my own template (Syne + Outfit, cyan gradient). The numbers match what v8 shows,

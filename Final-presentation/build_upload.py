@@ -180,3 +180,76 @@ conseq = f"""<div class="page">
 </div>"""
 (HERE / "user-survey.html").write_text(doc("Real or AI? · User survey", [intro, conseq] + bodies), encoding="utf-8")
 print("wrote project-sheet.html (description", words, "words) and user-survey.html (", len(ivs), "interviews )")
+
+# ---------- Documentation.pdf: the web documentation (process log) + presentation notes as the last entry ----------
+from pptx import Presentation
+
+log = (ROOT / "exercises" / "process-log.md").read_text(encoding="utf-8")
+log = "\n".join(log.splitlines()[1:])                                   # the cover has its own title
+log = re.sub(r"`([^`]+)`", r"<code>\1</code>", log)
+log_html = markdown.markdown(log, extensions=["tables"])
+log_html = re.sub(r"<h2>", '<h2 class="wk">', log_html)
+
+deck = Presentation(HERE / "Real-or-AI_final-presentation.pptx")
+NAMES = ["Cover · opening question", "1 · What I learnt", "2 · The problem", "3 · Data: 57 in 100", "3 · Key message", "3 · By age",
+         "3 · The game", "3 · Decisions", "3 · What it looks like", "3 · Live demo: scan and play", "4 · The test", "4 · What testing changed",
+         "Conclusion (one point)", "References (appendix)"]
+rows = []
+for i, sl in enumerate(deck.slides, 1):
+    texts = [sh.text_frame.text.strip() for sh in sl.shapes if sh.has_text_frame and sh.text_frame.text.strip()]
+    big = [t for t in texts if not t.isdigit() and t != "Data Storytelling · HSLU"]
+    name = NAMES[i - 1] if i <= len(NAMES) else (big[0] if big else f"Slide {i}")
+    note = sl.notes_slide.notes_text_frame.text.strip() if sl.has_notes_slide else ""
+    rows.append(f"<tr><td><b>{i:02d}</b></td><td><b>{html.escape(name)}</b></td><td>{html.escape(note) or '—'}</td></tr>")
+
+DOC_CSS = """
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:44pt;margin:18px 0 8px}
+.cover .sub{font-size:14pt;color:var(--ink2);margin:0 0 26px}
+.cover img{width:92px;height:92px;border-radius:22px}
+.log h2.wk{font-size:12.5pt;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:3px;margin-top:14px;break-after:avoid}
+.log h3{break-after:avoid}
+.log{font-size:9.3pt;line-height:1.4}
+.log ul{margin-bottom:6px}
+code{font-family:Consolas,monospace;font-size:.9em;background:var(--bg2);padding:0 3px;border-radius:3px}
+.notes td{font-size:8.8pt}
+.flow{min-height:0}
+@page{size:A4;margin:12mm 0 12mm}
+@media print{.page{min-height:273mm;padding-top:0;padding-bottom:0}.flow{min-height:0}}
+"""
+
+cover = f"""<div class="page cover">
+<img src="img/favicon.png" alt="Real or AI? logo">
+<h1>Documentation</h1>
+<p class="sub">Real or AI? · a four-minute game about the Americans on AI survey</p>
+<p><b>Adhurim Thaqi</b> (solo project) · Data Storytelling HS26 · HSLU<br>
+Lecturers: Alain Leclerc von Bonin, Gordan Savičić, Fiona Zellweger<br>Final presentation 17.12.2026, Interactive Things</p>
+<p class="key">The documentation lives on the project website; this PDF is an export of it.<br>
+Site: <a href="{SITE}">{SITE}</a><br>
+Exercises &amp; process: <a href="{SITE}exercises.html">{SITE}exercises.html</a><br>
+Game: <a href="{GAME}">{GAME}</a></p>
+<h2>Contents</h2>
+<ol>
+<li>Process log, week by week (W38 – W47, final feedback and W51): what was easy, what was hard, what I'll do better, data and sources</li>
+<li>Last entry: W51 · presentation notes for every slide</li>
+</ol>
+<p class="foot">Process log exported from <code>exercises/process-log.md</code>; presentation notes read from the final slide deck. Built with <code>Final-presentation/build_upload.py</code>.</p>
+</div>"""
+
+logpage = f"""<div class="page flow log">{head("Process log", META)}
+<p>{html.escape("Every week: what was easy, what was hard, what I'll do better next week, plus research (data, processing, sources). I work alone, so every contribution is mine; AI tools I used (Claude) are named where I used them.")}</p>
+{log_html.split("</p>", 1)[1] if log_html.startswith("<p>") else log_html}</div>"""
+
+last = f"""<div class="page flow">
+{head("W51 · 17.12 — Final presentation: notes", META)}
+<p>The last entry: the talk in the structure the W51 script asks for (what I learnt → the problem → the solution with a live demo → the test),
+max. 12 minutes, about 6:30 of talk and 4:00 of playing. It opens with a question and ends on one clear point. The notes below are the speaker notes of each slide.</p>
+<table class="notes"><tr><th style="width:5%">#</th><th style="width:24%">Slide</th><th>What I say</th></tr>{"".join(rows)}</table>
+<h2>On the day</h2>
+<ol><li>Open the slides and, in a second tab, the live room (<code>live.html?room=hslu</code>); press Clear room and enter the host PIN.</li>
+<li>Slides 1–9, then slide 10: switch to the live room, everyone scans and plays for about four minutes; questions while the scores come in. Press R for “This room vs. America”.</li>
+<li>Back to the test (slides 11–12) and the conclusion. Stop there.</li>
+<li>Backup if the Wi-Fi fails: play one round on my phone with screen mirroring, or the recorded demo.</li></ol>
+</div>"""
+(HERE / "documentation.html").write_text(doc("Real or AI? · Documentation", [cover, logpage, last]).replace("</style>", DOC_CSS + "</style>"), encoding="utf-8")
+print("wrote documentation.html (", len(rows), "slide notes )")

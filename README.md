@@ -187,7 +187,7 @@ About 6:30 of talk, about 4:00 of playing: 10:30, so there is a minute of buffer
 - [ ] Rehearse once with a timer, the projector page and a phone; check the QR code scans from the back of the room.
 - [ ] Record a backup screen video of the demo on the laptop.
 - [x] Write the short rationale (max. 2 pages): [`Final-presentation/rationale.pdf`](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/rationale.pdf)
-- [x] ILIAS upload folder ready in [`ILIAS-upload/`](ILIAS-upload/) (only `Documentation.pdf` is missing).
+- [x] ILIAS upload folder complete in [`ILIAS-upload/`](ILIAS-upload/): upload it as it is.
 
 **On the day**
 1. Open `slides.html` (or the PowerPoint) and, in a second tab, `live.html?room=hslu`.
@@ -197,7 +197,7 @@ About 6:30 of talk, about 4:00 of playing: 10:30, so there is a minute of buffer
 5. When most have finished, press **R**: "This room vs. America". Congratulate the winner, then go back for the test (slides 11–12) and end on the conclusion.
 
 ### ILIAS upload (deadline Fri 18.12.2026, 12:00)
-Built with `python Final-presentation/build_upload.py` (HTML sources `project-sheet.html` and `user-survey.html`, printed to A4 PDF).
+Built with `python Final-presentation/build_upload.py` (HTML sources `project-sheet.html`, `user-survey.html` and `documentation.html`, printed to A4 PDF).
 
 ```
 ILIAS-upload/
@@ -209,7 +209,7 @@ ILIAS-upload/
 │  └─ VIDEO/Real-or-AI_30s.mp4  28 s, 1080×1920, H.264, 2.7 MB
 └─ Adhurim-Thaqi/
    ├─ User-survey.pdf         whom and why, the guide, all answers, surprises, consequences
-   └─ Documentation.pdf       still to add: export of the documentation, presentation notes in the last entry
+   └─ Documentation.pdf       the web documentation (process log W38–W51) as a PDF, presentation notes in the last entry
 ```
 
 **If something goes wrong**
