@@ -152,46 +152,65 @@ dashboard (a few minutes; data is kept for 90 days).
 Everything is in **`Final-presentation/`**, built on my own slide template (`Adhurim Thaqi — School Template.pptx`, Syne + Outfit):
 - **`slides.html`**: [open it](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/slides.html). Arrow keys or Space,
   **F** fullscreen, **N** speaker notes; slide 12 has a button to the live room. Each slide builds in, and the chart bars grow.
-- **`Real-or-AI_final-presentation.pptx`**: the same 13 slides with speaker notes, fade transitions and build-in animations
+- **`Real-or-AI_final-presentation.pptx`**: the same 14 slides with speaker notes, fade transitions and build-in animations
   (they run by themselves, no extra clicks). The fonts are embedded.
 - **`Real-or-AI_final-presentation.pdf`**: backup without animations.
 - **`rationale.pdf`** (and `rationale.html`): the short rationale, 2 A4 pages: [open it](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/rationale.pdf).
 - Rebuild the PowerPoint and PDF with `python Final-presentation/build_deck.py path/to/template.pptx` (needs PowerPoint for the PDF).
 
-### The plan: present first, then play together
-The talk explains the project first; the live game comes at the end as a relaxed finale, with questions while the scores come in.
-The audience already knows the 57 by then, which is fine: Interactive Things know this data, and the picture and text levels
-are still fresh ("you know the 57 now, let's see if you remember it").
+### The plan: the W51 structure, max. 12 minutes
+The [W51 script](https://visualcontext.net/_data/HSLU/Data%20Storytelling/W51_Skript.html) asks for four parts: what you learnt,
+the problem in one sentence, the solution with a live demo, and the test. Open with something curious and end on one clear point,
+not on "any questions?". The live game is the demo in part 3; questions come during the game and after the last slide.
 
-| # | Slide | Time | What to say |
-|---|---|---|---|
-| 1 | Cover: *Real or AI?* | 0:20 | Who I am; the project turns the survey into a short game; you'll play it at the end. |
-| 2 | Why: *Nobody reads surveys* | 0:40 | Three interviews, all had a real-vs-fake story; opinions come from comment sections. |
-| 3 | The data: *57 in 100 already see it* | 0:40 | Americans on AI, NORC, latest wave n = 1,083; only 2 in 100 don't expect it. |
-| 4 | The game: *Play first, then see the data* | 0:50 | The 5 levels, from the hook to your own answers. |
-| 5 | What it looks like | 0:30 | Phone screenshots: fooled by a real photo; your guess against the real 57. |
-| 6 | Key message | 0:40 | 69 concerned, 68 say it's coming anyway, 17 think it can be shaped. |
-| 7 | By age | 0:40 | 18–34: 27 in 100 think it can still be shaped; 65+: 8. Small groups, so checked against the margin of error. |
-| 8 | What testing changed | 0:50 | Eight versions since October; the changes that came from tests and reviews. |
-| 9 | Honesty | 0:30 | No hand-typed numbers: 149 checks, 0 mismatches; "too close to call". |
-| 10 | Conclusion | 0:20 | Being fooled isn't a weakness; feel it first, then see the number. |
-| 11 | References | 0:10 | Sources (just show it). |
-| 12 | **Your turn: Scan and play** | ~4:00 | Switch to the live room, everyone scans and plays; names pop in, status lines run; take questions while the scores come in. Press **R** for "This room vs. America". |
-| 13 | Thank you · questions | rest | Congratulate the winner, then discussion. |
+| # | Part | Slide | Time | What to say |
+|---|---|---|---|---|
+| 1 | Opening | Cover: *Real or AI?* | 0:20 | Start with a question: "Who saw a video this year and wasn't sure if it was real?" Then P3's line: *"I thought I would be able to recognise something fake more easily."* |
+| 2 | 1 · What I learnt | *They ask the comments, not surveys* | 0:50 | 3 interviews (22, 29, 52); all had a real-or-fake story; none reads surveys; all go to comments or forums. Quote from P3. |
+| 3 | 2 · Problem | One sentence | 0:20 | *Young adults who use AI need to know what most people really think about it, because today their picture comes from comments and forums.* |
+| 4 | 3 · Solution | *57 in 100 already see it* | 0:40 | Name the survey question and the wave (10–14 Sep 2026, n = 1,083); the June pilot is left out. |
+| 5 | | Key message | 0:30 | 69 concerned, 68 say it's coming anyway, 17 think it can be shaped. |
+| 6 | | By age | 0:30 | 18–34: 27 in 100; 65+: 8; checked against the margin of error. |
+| 7 | | *Play first, then see the data* | 0:30 | The 5 levels. |
+| 8 | | *Each choice answers the problem* | 0:40 | Game, not chart → nobody reads surveys; real survey → not the loud few; every number checked → trust. |
+| 9 | | What it looks like | 0:20 | Fooled by a real photo; your guess against the real 57. |
+| 10 | | **Live demo: Scan and play** | ~4:00 | Switch to the live room, everyone plays; take questions while the scores come in. Press **R**: "This room vs. America". |
+| 11 | 4 · Test | *6–8 testers, one surprise* | 0:40 | Including the lecturers. Worked: the 57 stuck after 2 minutes. Didn't: 4 pictures got predictable. Surprise: testers replayed it until they knew every picture → now 35. |
+| 12 | | What testing changed | 0:30 | The changes from mentoring, coaching and the phone test. |
+| 13 | Close | Conclusion | 0:20 | One point: *being fooled by AI isn't a personal weakness. Most Americans already see it around them.* Then stop. |
+| 14 | | References | — | Appendix, only if asked. |
 
-About 6 minutes of talk, then about 4 minutes of playing, then questions.
+About 6:30 of talk, about 4:00 of playing: 10:30, so there is a minute of buffer inside the 12.
 
 **Before the day**
 - [ ] Play one round in the room (`v8.html?room=hslu`) around **10.12** and again on **16.12**, so Supabase stays awake.
-- [ ] Rehearse once with the projector page and a phone; check the QR code scans from the back of the room.
+- [ ] Rehearse once with a timer, the projector page and a phone; check the QR code scans from the back of the room.
+- [ ] Record a backup screen video of the demo on the laptop.
 - [x] Write the short rationale (max. 2 pages): [`Final-presentation/rationale.pdf`](https://adhurimthaqi.github.io/dataset-datastorytelling/Final-presentation/rationale.pdf)
+- [x] ILIAS upload folder ready in [`ILIAS-upload/`](ILIAS-upload/) (only `Documentation.pdf` is missing).
 
 **On the day**
 1. Open `slides.html` (or the PowerPoint) and, in a second tab, `live.html?room=hslu`.
 2. In the live tab press **Clear room** and enter the host PIN, so the board is empty. Check the dot says *Live*.
-3. Give the talk (slides 1–11).
-4. Slide 12: switch to the live tab, press **F**. Names pop in as people join; give about four minutes and answer questions while they play.
-5. When most have finished, press **R**: "This room vs. America". Congratulate the winner, then go to slide 13 for questions.
+3. Give the talk (slides 1–9).
+4. Slide 10: switch to the live tab, press **F**. Names pop in as people join; give about four minutes and answer questions while they play.
+5. When most have finished, press **R**: "This room vs. America". Congratulate the winner, then go back for the test (slides 11–12) and end on the conclusion.
+
+### ILIAS upload (deadline Fri 18.12.2026, 12:00)
+Built with `python Final-presentation/build_upload.py` (HTML sources `project-sheet.html` and `user-survey.html`, printed to A4 PDF).
+
+```
+ILIAS-upload/
+├─ Real-or-AI/PROJECT/
+│  ├─ Presentation.pdf        the 14 slides
+│  ├─ Project.pdf             picture, name, title, description (146 words), short rationale, prototype link
+│  ├─ Prototype-link.txt      game, live room, site, source
+│  ├─ IMAGES/                 5 screens, each at 1920×1080 (desktop) and 1080×1920 (portrait)
+│  └─ VIDEO/Real-or-AI_30s.mp4  28 s, 1080×1920, H.264, 2.7 MB
+└─ Adhurim-Thaqi/
+   ├─ User-survey.pdf         whom and why, the guide, all answers, surprises, consequences
+   └─ Documentation.pdf       still to add: export of the documentation, presentation notes in the last entry
+```
 
 **If something goes wrong**
 - **Wi-Fi or QR code fails:** read out the short link from the projector page, or play one round yourself on your phone with

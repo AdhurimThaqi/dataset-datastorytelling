@@ -1,0 +1,6 @@
+Real or AI? - prototype (plays in any browser, phone or desktop)
+
+Game:      https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/v8.html
+Live room: https://adhurimthaqi.github.io/dataset-datastorytelling/exercises/W47_sprint3/live.html?room=hslu
+Site:      https://adhurimthaqi.github.io/dataset-datastorytelling/
+Source:    https://github.com/adhurimthaqi/dataset-datastorytelling

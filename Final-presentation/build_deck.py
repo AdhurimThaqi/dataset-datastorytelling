@@ -129,8 +129,8 @@ def label_fit(slide, name, text, per_char=6.6, pad=22):
 
 
 # ---------- build the slide list (copies first, then fill) ----------
-cover, s_play, s_why, s_57, s_game, s_look, s_key, s_age, s_table, s_honest, s_end, s_refs, s_thanks = (
-    T[0], dup(T[7]), T[3], T[6], T[8], T[7], dup(T[3]), dup(T[6]), T[5], dup(T[3]), T[9], T[10], T[11])
+cover, s_play, s_why, s_57, s_game, s_look, s_key, s_age, s_table, s_honest, s_end, s_refs, s_thanks, s_problem, s_test = (
+    T[0], dup(T[7]), T[3], T[6], T[8], T[7], dup(T[3]), dup(T[6]), T[5], dup(T[3]), T[9], T[10], T[11], dup(T[9]), dup(T[3]))
 
 def logo(slide):
     """Swap the template's ring for the project's favicon (the ? on the teal-to-violet square), same centre."""
@@ -150,41 +150,51 @@ txt(cover, "Text 5", "A four-minute game about the Americans on AI survey", widt
 txt(cover, "Text 6", "Adhurim Thaqi", width=90)
 txt(cover, "Text 7", "Alain Leclerc von Bonin · Gordan Savičić · Fiona Zellweger", left=166, width=330)
 txt(cover, "Text 8", "17.12.2026", left=508, width=80)
-notes(cover, "Hi, I'm Adhurim. My project turns the Americans on AI survey into a short game. "
-             "I'll show you how it works and what the data says, and at the end you can all play it together.")
+notes(cover, "Open with a question, not with the project: who here saw a video this year and wasn't sure if it was real? (Pause.) "
+             "One of the people I interviewed, a 52-year-old, said: I thought I would be able to recognise something fake more easily. "
+             "That sentence is where this project starts.")
 
 # 2 · scan and play (image layout + QR code)
 label_fit(s_play, "Text 0", "Your turn")
 txt(s_play, "Text 1", "Scan and play")
-txt(s_play, "Text 2", "Everyone in the room gets the same pictures and questions. It takes about four minutes. "
-                      "At the end, your name shows up on the big screen.", height=72)
+txt(s_play, "Text 2", "The live demo: everyone in the room gets the same pictures and questions. About four minutes, "
+                      "then this room against America.", height=72)
 txt(s_play, "Text 3", "Room HSLU · or open the live page: …/W47_sprint3/live.html?room=hslu", top=372, height=34)
 picture(s_play, IMG / "qr-hslu.png", "Shape 4", "QR code that opens the game in room HSLU", pad=40)
 foot(s_play, 2)
 notes(s_play, "Now it's your turn. Switch to live.html?room=hslu (press F for fullscreen); if old test scores are there, "
               "press Clear room and enter the host PIN first. Give it about four minutes and take questions while the scores come in. "
-              "You already know the 57 now, so see if you remember it. When most have finished, press R: This room vs. America. Congratulate the winner, then go to the last slide. "
+              "You already know the 57 now, so see if you remember it. When most have finished, press R: This room vs. America. Congratulate the winner, then go on to the test. "
               "If the Wi-Fi fails: play it yourself on the phone with screen mirroring.")
 
 # 3 · why
-three(s_why, "Why", "Nobody reads surveys",
-      "“The challenge is knowing whether the people commenting represent the wider population or just a very vocal group.” (interview 2)",
-      ["All 3 had a real-or-fake story", "None of them reads surveys", "Opinions come from comment sections"], 3)
-label_fit(s_why, "Text 0", "Why")
-notes(s_why, "I started with three interviews with people from the target group, 20 to 35, using AI regularly. "
-             "All three told me about a time they couldn't tell if something was real. None of them reads surveys. "
-             "A representative survey can answer the question in that quote.")
+three(s_why, "What I learnt", "They ask the comments, not surveys",
+      "“I looked at the comments, but people were arguing about it, so I eventually moved on.” (interview 3, 52)",
+      ["3 interviews: aged 22, 29 and 52", "All 3 had a real-or-fake story", "All 3 go to comments or forums"], 2)
+label_fit(s_why, "Text 0", "What I learnt")
+notes(s_why, "I talked to three people: a business student, 22; a marketing assistant, 29; and a retail worker, 52, as a contrast. "
+             "All three told me about a moment they couldn't tell if something was real. None of them reads surveys. "
+             "The surprise: none of them looks for surveys. To find out what people think, all three go to comment sections or forums: Reddit, YouTube, Facebook. "
+             "Interview 2 put the problem best: the challenge is knowing whether the people commenting represent the wider population or just a very vocal group.")
+
+# part 2 · the problem (one sentence, week-41 form)
+txt(s_problem, "Text 1", "Problem")
+txt(s_problem, "Text 2", "Young adults who use AI need to know what most people really think about it, because today their picture comes from comments and forums.")
+txt(s_problem, "Text 3", "[who] needs [what] because [insight] · from the three interviews")
+notes(s_problem, "So the problem in one sentence: young adults who use AI need to know what most people really think about it, "
+                 "because today their picture comes from comments and forums, which may only be a loud few. A representative survey is the answer, but only if people look at it.")
 
 # 4 · 57 in 100 (bar chart)
 txt(s_57, "Text 1", "57 in 100 already see it around them")
 label_fit(s_57, "Text 0", "The data")
 bars(s_57, [57, 24, 11, 8], ["Already see it", "Starting to see it", "Expect it, or don't", "Not sure"], 0,
      "Only 2 in 100 don't expect it at all. Being fooled by AI isn't a personal weakness.",
-     "Source: Americans on AI, 10–14 Sep 2026, n = 1,083")
+     "Q: “How much are you seeing each of the following changes because of AI? People are struggling to tell what's real from what's fake.” Wave 10–14 Sep 2026, n = 1,083")
 foot(s_57, 4)
 notes(s_57, "The data: Americans on AI by Athena Insights, run by NORC, about 1,000 US adults every two weeks. "
             "I use the latest wave, 10 to 14 September, 1,083 people. "
-            "Question: have people in your community struggled to tell real from fake because of AI? 57 in 100 say they already see it. "
+            "The question: thinking about your local community, how much are you seeing people struggling to tell what's real from what's fake because of AI? 57 in 100 already see it. "
+            "I use only this wave; the June pilot is left out because it used a different method. "
             "Only 2 in 100 don't expect it at all.")
 
 # 5 · how the game works (four steps)
@@ -236,7 +246,7 @@ label_fit(s_age, "Text 0", "By age")
 txt(s_age, "Text 1", "Younger adults: it can still be shaped")
 bars(s_age, [27, 23, 10, 8], ["18–34", "35–49", "50–64", "65+"], 0,
      "27 in 100 of 18–34 vs 8 in 100 of 65+. The gap is bigger than the margin of error.",
-     "Source: Americans on AI, 10–14 Sep 2026, n = 1,083")
+     "Q: “Which statement comes closer to your view?” (people like me can shape AI / it's coming anyway) Wave 10–14 Sep 2026")
 foot(s_age, 8)
 notes(s_age, "Share who say society can still shape AI, by age. 18 to 34: 27 in 100. 65 plus: 8 in 100. "
              "The groups are small, so I checked the margin of error: this gap is bigger, so it's a real difference. "
@@ -262,18 +272,30 @@ notes(s_table, "Eight versions since October. These are the changes that mattere
                "The biggest one: cutting 7 levels to 5 after the coaching.")
 
 # 10 · honesty
-three(s_honest, "Honesty", "Every number is checked",
-      "The game reads every survey number from the official CSV, and a script compares the page with the data. These are US adults, not Swiss, and the game says so.",
-      ["149 checks, 0 mismatches", "Within the margin: “too close to call”", "The real number is always shown"], 10)
-label_fit(s_honest, "Text 0", "Honesty")
-notes(s_honest, "Because this is your data, I was careful. No hand-typed numbers. "
-                "Differences inside the margin of error are called too close to call. "
-                "True or false always shows the real number afterwards, so nobody leaves with a wrong one.")
+three(s_honest, "Decisions", "Each choice answers the problem",
+      "Format: a phone game, four minutes. Form: you get fooled first, then you see the number. Data: three survey questions from one wave.",
+      ["A game, not a chart → nobody reads surveys", "A real survey → not the loud few", "Every number checked → trust"], 8)
+label_fit(s_honest, "Text 0", "Decisions")
+notes(s_honest, "Each main decision answers a part of the problem. Format: a phone game, because nobody reads surveys and they meet fakes on their phone. "
+                "Form: you get fooled first, so the number is about you before it's a statistic. "
+                "Data: a representative survey instead of comments, which answers the loud-few problem: three questions, community impact, sentiment and agency, from the 10 to 14 September wave. "
+                "And trust: no hand-typed numbers, 149 checks against the CSV, too close to call inside the margin of error, and true or false always shows the real number.")
+
+# part 4 · the test
+three(s_test, "The test", "6–8 testers, one surprise",
+      "Three people played it on a phone without help, and the lecturers tested each version at the mentoring and coaching sessions.",
+      ["Worked: all 3 still knew the 57 after 2 min", "Didn't: the same 4 pictures got predictable", "Surprise: they replayed it until they knew them"], 11)
+label_fit(s_test, "Text 0", "The test")
+notes(s_test, "About six to eight people tested it, including the lecturers. Three testers played v3 on a phone; I stayed silent for three minutes. "
+              "What worked: it felt like a game, not a quiz, and two minutes later all three still remembered the 57. "
+              "What didn't: there were only four pictures. The unexpected part: testers kept replaying it on their own until they knew every picture, "
+              "so the guess lost its point. That's why the game now draws from 35 pictures.")
 
 # 11 · conclusion
 txt(s_end, "Text 2", "Being fooled by AI isn't a personal weakness. Most Americans already see it around them.")
 txt(s_end, "Text 3", "The game lets you feel it first and then shows you the number.")
-notes(s_end, "That's the story. Before the questions, you get to play it yourselves.")
+notes(s_end, "End on this one point, not on 'any questions': being fooled by AI isn't a personal weakness. Most Americans already see it around them. "
+             "The game lets you feel it first and then shows you the number. Then stop and listen to the feedback.")
 
 # 12 · references
 refs = ["Athena Insights & NORC at the University of Chicago. (2026). Americans on AI [Survey, wave 10–14 Sep 2026]. americanson.ai",
@@ -292,7 +314,7 @@ txt(s_thanks, "Text 6", "adhurimthaqi.github.io/dataset-datastorytelling", left=
 notes(s_thanks, "Thank you. Leave the live leaderboard open on a second tab. I'd like to hear what you think, especially about how the game uses the data.")
 
 # ---------- order: drop the agenda, section divider and team slides ----------
-order = [cover, s_why, s_57, s_game, s_look, s_key, s_age, s_table, s_honest, s_end, s_refs, s_play, s_thanks]   # the live game comes at the end (17.12 plan)
+order = [cover, s_why, s_problem, s_57, s_key, s_age, s_game, s_honest, s_look, s_play, s_test, s_table, s_end, s_refs]   # W51: learnt -> problem -> solution + demo -> test -> one point
 lst = prs.slides._sldIdLst
 ids = {s.slide_id: el for el in lst for s in prs.slides if s.slide_id == el.id}
 keep = [ids[s.slide_id] for s in order]
@@ -373,7 +395,7 @@ big(cover, "Text 8", 15, top=420, left=214, width=140, height=22)
 big(cover, "Text 7", 14, top=446, left=64, width=480, height=22)
 
 # text + three points
-for sl in (s_why, s_key, s_honest):
+for sl in (s_why, s_key, s_honest, s_test):
     pill(sl); title(sl)
     big(sl, "Text 2", 21, lh=1.35, top=182, left=64, width=446, height=240)
     for k, n in enumerate(["Text 3", "Text 4", "Text 5"]):
@@ -393,7 +415,7 @@ for sl in (s_57, s_age):
     geo(sl, "Shape 11", left=640, top=178, width=256, height=250)
     big(sl, "Text 12", 19, lh=1.1, left=662, top=200, width=214, height=28)
     big(sl, "Text 13", 17, lh=1.3, left=662, top=238, width=214, height=120)
-    big(sl, "Text 14", 12, lh=1.25, left=662, top=372, width=214, height=40)
+    big(sl, "Text 14", 10.5, lh=1.2, left=662, top=346, width=214, height=76)
 
 # the game: bigger lead, taller cards
 pill(s_game); title(s_game)
@@ -423,6 +445,11 @@ for r, row in enumerate(tf.table.rows):
         for para in cell.text_frame.paragraphs:
             for run in para.runs:
                 run.font.size = Pt(15)
+
+# the problem (conclusion layout, a bit smaller so the sentence fits)
+big(s_problem, "Text 1", 14)
+big(s_problem, "Text 2", 36, lh=1.12, top=160, width=840, height=220)
+big(s_problem, "Text 3", 18, top=404, width=760, height=34)
 
 # conclusion
 big(s_end, "Text 1", 14)
